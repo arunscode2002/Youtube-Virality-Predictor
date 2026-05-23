@@ -1,0 +1,53 @@
+# YouTube Virality Predictor - Docker Compose Configuration
+
+version: '3.8'
+
+services:
+  # Main API and Dashboard service
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: virality-predictor-api
+    ports:
+      - "8000:8000"
+    environment:
+      - YOUTUBE_API_KEY=${YOUTUBE_API_KEY:-}
+      - DATABASE_URL=sqlite:///./data/youtube_data.db
+      - DEFAULT_MODEL=gradient_boosting
+      - DEBUG=false
+      - LOG_LEVEL=INFO
+    volumes:
+      # Persist database and models
+      - ./data:/app/data
+      - ./models:/app/models
+      - ./evaluation:/app/evaluation
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+  # Optional: Separate training service
+  trainer:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: virality-predictor-trainer
+    command: python -m ml.train
+    environment:
+      - YOUTUBE_API_KEY=${YOUTUBE_API_KEY:-}
+      - DATABASE_URL=sqlite:///./data/youtube_data.db
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+    profiles:
+      - training  # Only runs when explicitly requested
+
+# Volumes for data persistence
+volumes:
+  data:
+  models:
+  evaluation:

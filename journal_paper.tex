@@ -1,0 +1,142 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+% The preceding line is only needed to identify funding in the first footnote. If that is unneeded, please comment it out.
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+\begin{document}
+
+\title{YouTube Virality Predictor: An End-to-End Machine Learning System for Estimating Viral Probability Based on Early Engagement Metrics\\
+% {\footnotesize \textsuperscript{*}Note: Sub-titles are not captured in Xplore and
+% should not be used}
+% \thanks{Identify applicable funding agency here. If none, delete this.}
+}
+
+\author{%
+\IEEEauthorblockN{Abhinand Unnikrishnan, Abhineeth N, Amal A V, Arun Chidambaram L}
+\IEEEauthorblockN{ Ms. Dancy Kurian (Guide), Ms. Greeshma N Gopal (Co-ordinator)}
+\IEEEauthorblockA{Department of Computer Science and Engineering\\
+College of Engineering Attingal, Kerala, India}
+}
+
+\maketitle
+
+\begin{abstract}
+The YouTube Virality Predictor is an end-to-end machine learning system designed to estimate the probability of a video going viral based on its early engagement metrics. Unlike simple view counters, this system analyzes the rate of change (first and second derivatives) of views, likes, and comments to detect exponential growth patterns characteristic of viral content. The system is built as a modular Python application with a FastAPI backend and a modern HTML/JS dashboard. This web application mainly focuses on helping users to predict the virality of any YouTube video by providing its URL. The core feature relies on a Feature Engineering Engine that converts raw time-series data into predictive features like growth rates, acceleration, and engagement ratios. Machine Learning models such as Random Forest, Gradient Boosting, and LSTM are employed to perform the classification.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Machine Learning, Virality Prediction, Feature Engineering, FastAPI, Random Forest, Sentiment Analysis.
+\end{IEEEkeywords}
+
+\section{Introduction}
+Analyzing digital content and predicting its future performance has become a major challenge and a demanding task in the current era of social media. YouTube, being one of the largest video-sharing platforms, hosts millions of videos where only a tiny fraction achieves "viral" status. The YouTube Virality Predictor is an end-to-end machine learning system designed to estimate the probability of a video going viral based on its early engagement metrics.
+
+Unlike simple view counters that just log the current statistics, this system goes a step further to analyze the rate of change (first and second derivatives) of views, likes, and comments. This allows the system to detect exponential growth patterns that are characteristic of viral content. The project is developed using a FastAPI backend integrated with various Machine Learning models like Random Forest and Gradient Boosting.
+
+The objective of this project is to automate the prediction of YouTube video virality. It involves data collection via the YouTube Data API, feature extraction to analyze growth rates and acceleration, and deploying an interactive web dashboard for real-time inference. Users can access the web application, input a YouTube video URL, and immediately receive a viral probability score along with detailed analytics.
+
+\section{Problem Statement \& Literature Review}
+
+\subsection{Problem Statement}
+Predicting video virality on platforms like YouTube is inherently difficult because engagement can skyrocket unexpectedly. Traditional metrics only show current view counts and fail to capture the momentum or trajectory of a video's performance. Existing systems rely heavily on static snapshots—current views, total likes, or comments—without considering the time dimension. If a video gets a million views over ten years, it is not "viral" in the same way a video getting a million views in five hours is. Existing applications lack the ability to calculate first and second derivatives of these metrics over time. There is no comprehensive tool that effectively measures the acceleration of engagement to predict future virality accurately.
+
+\subsection{Literature Review}
+Machine learning has increasingly been applied to social media platform data to identify patterns in user engagement \cite{sklearn}. Analyzing the initial hours of a post or a video can provide significant indicators of its long-term success. Popular models used in this domain include Random Forests and Gradient Boosting Trees because they handle non-linear relationships well and offer high interpretability. Feature engineering plays a critical role, where temporal features (e.g., views per hour) are often more predictive than absolute counts. Ensemble methods such as Random Forest and Gradient Boosting consistently outperform single classifiers like Logistic Regression for social media trend prediction tasks.
+
+Sentiment analysis is another crucial dimension of predicting virality. The emotional tone of comments—whether overly positive, negative, or controversial—can drive further engagement \cite{vader}. Tools like VADER (Valence Aware Dictionary and sEntiment Reasoner) are specifically optimized for social media text and can effectively extract sentiment polarity. Incorporating features like mean sentiment and positivity ratio into machine learning models provides a qualitative layer to the quantitative engagement metrics. VADER provides a compound score from $-1$ to $+1$ for each comment, and weighted averaging by comment like count gives more influence to popular opinions.
+
+\section{Proposed Methodology \& Architecture}
+
+The aim is to develop a web application with an integrated Machine Learning backend to estimate the probability of a video going viral. It considers the rate of change of views, likes, and comments, and solves the "Zero History" problem by synthetically evaluating metrics from the publish time.
+
+\subsection{System Architecture}
+The system architecture follows a layered structured approach to separate concerns between data collection, machine learning, and API distribution:
+
+\begin{itemize}
+    \item \textbf{Client (Web Dashboard)}: Single-page application rendering the UI (Glassmorphism aesthetics) and charts (Chart.js), sending JSON requests to the API.
+    \item \textbf{API (FastAPI Backend)}: Orchestrates the prediction flow, handles health checks, and triggers model retraining \cite{fastapi}. Built on ASGI (Asynchronous Server Gateway Interface) via Uvicorn for high concurrency.
+    \item \textbf{ML Layer (Inference Engine)}: Contains the Feature Extractor, Random Forest, Gradient Boosting, and LSTM models built with scikit-learn.
+    \item \textbf{Data Layer}: Data Collector and SQLite database. Interacts with the YouTube Data API \cite{youtubeapi} \cite{aiosqlite} and stores engagement snapshots and metadata.
+\end{itemize}
+
+\subsection{Data Flow Pipeline}
+The system is decomposed into four major processes:
+\begin{enumerate}
+    \item \textbf{Data Collection}: Fetches video data from the YouTube API, storing it via aiosqlite.
+    \item \textbf{Feature Extraction}: Computes growth rates (first derivative), acceleration (second derivative), and sentiment processing via VADER.
+    \item \textbf{ML Prediction}: Runs the trained ensemble model on 17 extracted features.
+    \item \textbf{Result Rendering}: Sends the JSON response to the client dashboard to display the Viral Meter and feature importance charts.
+\end{enumerate}
+
+\subsection{Solving the ``Zero History'' Problem}
+One major implementation hurdle was calculating the growth rate of a newly queried video, as computing a rate requires at least two data points ($\frac{v_2 - v_1}{t_2 - t_1}$). The solution involves:
+\begin{enumerate}
+    \item Extract the \texttt{published\_at} date (ISO 8601 format) from the YouTube API response.
+    \item Calculate the time delta: $hours\_since\_publish = now - published\_date$.
+    \item Synthetically insert a Start Node snapshot: \{views: 0, likes: 0, comments: 0, hours: 0\}.
+    \item The Feature Extractor now sees two points (Start $\rightarrow$ Current), enabling meaningful growth rate and acceleration calculations from the very first query.
+\end{enumerate}
+
+\section{Implementation Details}
+
+\subsection{Backend API and Database}
+FastAPI is used to create robust, asynchronous endpoints (\texttt{/predict}, \texttt{/health}, \texttt{/train}). Pydantic schemas validate all incoming and outgoing data. The application lifecycle is managed via the \texttt{@asynccontextmanager lifespan} pattern, which initializes the database, YouTube client, and loads trained ML models at startup.
+
+The database layer uses SQLite with \texttt{aiosqlite} for non-blocking async operations. It is a zero-configuration, self-contained engine. The schema consists of five tables that store all the data required for the prediction pipeline: \texttt{videos}, \texttt{engagement\_snapshots}, \texttt{comments}, \texttt{predictions}, and \texttt{labels}.
+
+\subsection{Feature Extraction Engine}
+The \texttt{FeatureExtractor} class converts raw time-series engagement data into 17 predictive features. It utilizes NumPy to calculate temporal differences to find growth rates (first derivative, e.g., $\Delta views / \Delta hours$) and accelerations (second derivative). An engagement ratio representing scale-independent quality is computed as $(likes + comments) / views$. The module also employs SciPy's \texttt{gaussian\_filter1d} for peak velocity detection and calculates linear regression ($R^2$) via \texttt{stats.linregress} for the growth curve analysis.
+
+\subsection{Sentiment Analysis Module}
+The \texttt{SentimentAnalyzer} uses VADER to process each comment's text. VADER handles punctuation emphasis, capitalization, and emojis effectively natively without heavy preprocessing. It cleans the text and returns a compound score. The aggregated metrics are computed with weighting by comment \texttt{like\_count} to yield a \texttt{mean\_sentiment}, \texttt{sentiment\_variance}, and \texttt{sentiment\_positivity\_ratio}.
+
+\subsection{Machine Learning Pipeline}
+The ML training pipeline handles historical data loading, preprocessing, and standardizing features using \texttt{StandardScaler} to ensure features with large magnitudes do not dominate. It addresses class imbalances, a common issue where viral content is rare, with techniques like SMOTE (Synthetic Minority Over-sampling Technique). Hyperparameter tuning is conducted using cross-validation Grid Search to produce robust \texttt{RandomForestClassifier} and \texttt{GradientBoostingClassifier} models. The trained models are serialized to \texttt{.joblib} files. If real data is insufficient, a \texttt{SyntheticDataGenerator} bootstraps realistic exponential growth patterns.
+
+\section{Results \& Analysis}
+
+The system successfully predicts YouTube virality by analyzing engagement dynamics rather than relying on static snapshot counts. Real-time model switching allows users to compare the conservatism of Random Forest against the aggressiveness of Gradient Boosting. The introduction of the ``Zero History'' fix enables accurate predictions from the very first query by synthetically injecting a start node based on the \texttt{published\_at} date retrieved from the YouTube API.
+
+\subsection{Extracted Features Significance}
+The Feature Extractor derives 17 key features that contribute to the prediction. Key features include:
+\begin{itemize}
+    \item \textbf{view\_growth\_rate}: Average views per hour; viral videos show much higher rates.
+    \item \textbf{view\_acceleration}: Rate of change in growth rate (second derivative).
+    \item \textbf{engagement\_ratio}: $(likes + comments) / views$; scale-independent quality.
+    \item \textbf{peak\_velocity}: Maximum smoothed growth rate observed.
+    \item \textbf{mean\_sentiment}: Average VADER compound score.
+    \item \textbf{early\_view\_growth}: Growth rate in the first 24 hours.
+    \item \textbf{growth\_curve\_slope \& r2}: Linear regression slope and fit of views vs. time.
+    \item \textbf{like\_velocity \& comment\_velocity}: Indicates audience appreciation and discussion depth.
+\end{itemize}
+
+\subsection{System Performance}
+Rigorous testing was carried out to ensure the reliability and accuracy of the web application. APIs returned correct 200 OK statuses for valid requests and properly caught invalid URLs. Feature extraction successfully computed the 17 features using only the synthetic zero history node for new videos. The SMOTE class balancing effectively handled initially imbalanced datasets during training.
+
+The responsive Glassmorphism dashboard provides clear and intuitive insights into complex ML predictions, animating the probability score via an SVG-based gauge and plotting engagement history interactively using Chart.js.
+
+\section{Conclusion \& Future Scope}
+
+\subsection{Conclusion}
+The YouTube Virality Predictor establishes a comprehensive, end-to-end pipeline for analyzing digital content momentum. The system successfully automates the process of predicting virality by analyzing the rate of change and acceleration of engagement metrics---views, likes, and comments---rather than relying solely on static counts. The FastAPI backend provides a high-performance, asynchronous API layer capable of serving concurrent requests. The Feature Extraction engine computes 17 predictive features from raw time-series data, and the ``Zero History'' solution enables meaningful predictions even on the first query for a newly discovered video. The Glassmorphism-styled dashboard provides an intuitive user experience with real-time visualizations and model switching capabilities.
+
+The modular architecture separates concerns across data collection, feature engineering, ML inference, and frontend presentation, enabling independent development and testing of each layer.
+
+\subsection{Future Scope}
+Future enhancements for this project include deploying the application to cloud platforms (AWS/GCP) with Docker containers for horizontal scalability and high availability. Upgrading the database from SQLite to PostgreSQL will handle larger datasets and support concurrent write operations. Integrating Long Short-Term Memory (LSTM) neural networks would enable advanced sequence-based prediction leveraging extended tracking periods of engagement data. Integration of continuous online learning will update models as new trends emerge. Finally, extending the system to support virality prediction for other platforms such as Instagram Reels, TikTok, and X (Twitter), alongside incorporating image analysis (CNNs) for video thumbnails and NLP for titles, will capture additional virality signals.
+
+\begin{thebibliography}{00}
+\bibitem{sklearn} Pedregosa et al., ``Scikit-learn: Machine Learning in Python,'' Journal of Machine Learning Research, vol. 12, pp. 2825-2830, 2011.
+\bibitem{vader} C. J. Hutto and E. E. Gilbert, ``VADER: A Parsimonious Rule-based Model for Sentiment Analysis of Social Media Text,'' Proceedings of the AAAI Conference on Weblogs and Social Media, 2014.
+\bibitem{fastapi} S. Ramírez, ``FastAPI documentation,'' online: https://fastapi.tiangolo.com/
+\bibitem{youtubeapi} Google Developers, ``YouTube Data API v3 Reference,'' online: https://developers.google.com/youtube/v3
+\bibitem{aiosqlite} Amite, ``aiosqlite: asyncio bridge to the standard sqlite3 module,'' online: https://github.com/omnilib/aiosqlite
+\end{thebibliography}
+
+\end{document}

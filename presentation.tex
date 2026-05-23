@@ -1,0 +1,961 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Beamer Presentation — YouTube Virality Predictor
+% LaTeX Template (Madrid Theme)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%----------------------------------------------------------------------------------------
+%	PACKAGES AND THEMES
+%----------------------------------------------------------------------------------------
+
+\documentclass{beamer}
+
+\mode<presentation> {
+\usetheme{Madrid}
+%\setbeamertemplate{footline}[page number]
+%\setbeamertemplate{navigation symbols}{}
+}
+
+% ---- Packages ----
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{amsmath}
+\usepackage{subcaption}
+\usepackage{multirow}
+\usepackage{ragged2e}
+\usepackage{etoolbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric, calc}
+\usepackage{tcolorbox}
+\usepackage{pifont}
+\usepackage{xcolor}
+
+% ---- Custom Colors ----
+\definecolor{accentblue}{RGB}{41, 98, 255}
+\definecolor{accentgreen}{RGB}{0, 150, 80}
+\definecolor{lightgray}{RGB}{245, 245, 250}
+\definecolor{darktext}{RGB}{40, 40, 50}
+
+% ---- tcolorbox Styles ----
+\tcbset{
+    theoretical/.style={
+        colback=blue!5!white,
+        colframe=blue!55!black,
+        coltitle=white,
+        coltext=black,
+        boxrule=0.2mm,
+        width=\textwidth,
+        arc=4mm,
+        boxsep=3mm,
+        fonttitle=\bfseries\small,
+    },
+    conceptual/.style={
+        colback=green!5!white,
+        colframe=blue!35!black,
+        coltitle=white,
+        coltext=black,
+        boxrule=0.2mm,
+        width=\textwidth,
+        arc=4mm,
+        boxsep=3mm,
+        fonttitle=\bfseries\small,
+    }
+}
+
+% ---- Beamer Settings ----
+\setbeamertemplate{section in toc}{\hspace*{1em}\inserttocsection}
+\setbeamertemplate{subsection in toc}{\hspace*{2em}\inserttocsubsection}
+\setbeamertemplate{caption}[numbered]
+\captionsetup{font=footnotesize}
+\setbeamertemplate{itemize items}[circle]
+\setbeamerfont{frametitle}{size=\normalsize, series=\bfseries}
+
+%----------------------------------------------------------------------------------------
+%	TITLE PAGE
+%----------------------------------------------------------------------------------------
+\title[YouTube Virality Predictor]{YouTube Virality Predictor\\ \smallskip \small Predicting Video Virality Using Machine Learning}
+
+\author{Name}
+
+\institute[Dept, College Name]
+{
+\vspace{-0.5cm}
+
+Register No.  \\
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.1\linewidth]{ceattingal_logo.jpg}
+    \label{fig:example}
+\end{figure}
+\vspace{-0.2cm}
+
+Under the Guidance of \\
+\large {Ms. Dancy Kurian}\\
+\small{Computer Science Engineering, College of Engineering Attingal}
+\vspace{-0.5cm}
+}
+
+\date{\today}
+
+
+\begin{document}
+
+%------------------------------------------------
+% TITLE SLIDE
+%------------------------------------------------
+\begin{frame}
+\titlepage
+\end{frame}
+
+%------------------------------------------------
+% TABLE OF CONTENTS
+%------------------------------------------------
+\begin{frame}
+\frametitle{Overview}
+\setbeamertemplate{section in toc}[ball unnumbered]
+\tableofcontents
+\end{frame}
+
+%========================================================================================
+%   SECTION 1: INTRODUCTION
+%========================================================================================
+\section{Introduction}
+
+\begin{frame}
+\frametitle{Introduction}
+\begin{itemize}
+    \item A full-stack machine learning application that \textbf{predicts whether a YouTube video will go viral} based on its early engagement signals.
+    \vspace{0.15cm}
+    \item Analyzes \textbf{temporal engagement patterns} --- how views, likes, and comments grow over time --- rather than relying on static metrics.
+    \vspace{0.15cm}
+    \item Provides a \textbf{real-time web dashboard} and \textbf{REST API} for content creators, marketers, and analysts.
+    \vspace{0.15cm}
+    \item Outputs a probability score (0--100\%) along with a Viral / Non-Viral classification and feature breakdown.
+\end{itemize}
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}
+\frametitle{Problem Statement}
+\begin{block}{Problem Description}
+    Content creators, marketers, and analysts need to identify viral content early --- ideally within the first few hours of upload. Raw view counts are misleading because a video from a large channel may have millions of views without being ``viral'' relative to their normal performance.
+\end{block}
+
+\vspace{0.3cm}
+
+\begin{alertblock}{Objective}
+    Develop a system that analyzes \textbf{dynamic growth patterns} (rates, acceleration, engagement quality) using machine learning to accurately predict virality in real time.
+\end{alertblock}
+\end{frame}
+
+%========================================================================================
+%   SECTION 2: LITERATURE SURVEY
+%========================================================================================
+\section{Literature Survey}
+
+\begin{frame}
+\frametitle{Literature Survey}
+\footnotesize
+\begin{table}
+    \centering
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{|c|p{1.6cm}|p{2.0cm}|p{2.0cm}|p{2.2cm}|}
+    \hline
+    \textbf{No.} & \textbf{Work} & \textbf{Methodology} & \textbf{Highlights} & \textbf{Limitations}\\
+    \hline
+    1 & Predicting YouTube Video Popularity & SVM \& Linear Regression on static metrics & Early work on view count prediction & Uses only static features; no temporal analysis\\
+    \hline
+    2 & Viral Video Detection via Engagement & Random Forest on engagement ratios & Introduced engagement-based features & Lacks sentiment analysis and growth acceleration\\
+    \hline
+    3 & Deep Learning for Social Media Virality & LSTM on time-series engagement data & Captures sequential dependencies & Requires large datasets; computationally expensive\\
+    \hline
+    \end{tabular}
+    \caption{Summary of Related Works}
+    \label{tab:litsurvey}
+\end{table}
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}
+\frametitle{Literature Survey --- Summary}
+\begin{itemize}
+    \item Most existing systems rely on \textbf{static features} (total views, subscriber count) which suffer from channel-size bias.
+    \vspace{0.15cm}
+    \item Some works use engagement ratios but do not consider \textbf{temporal derivatives} like view acceleration.
+    \vspace{0.15cm}
+    \item Deep learning approaches (LSTM) show promise for time-series but require large, labeled datasets.
+    \vspace{0.15cm}
+    \item Few systems combine \textbf{sentiment analysis} with growth-rate features for a holistic prediction.
+\end{itemize}
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}
+\frametitle{Limitations of Existing Systems}
+\begin{itemize}
+    \item Most existing systems rely on \textbf{static metrics} (total views, subscriber count), which are misleading due to channel-size bias.
+    \pause
+    \item Temporal growth dynamics such as \textbf{view acceleration} (2nd derivative) are rarely utilized.
+    \pause
+    \item \textbf{Sentiment analysis} of comments is seldom integrated into virality prediction pipelines.
+    \pause
+    \item Many approaches require \textbf{extensive historical data}, making them impractical for newly uploaded videos (cold-start problem).
+    \pause
+    \item Existing tools typically provide \textbf{binary outputs} without confidence scores or feature-level explanations.
+\end{itemize}
+\end{frame}
+
+%========================================================================================
+%   SECTION 3: PROPOSED SYSTEM
+%========================================================================================
+\section{Proposed System}
+
+\begin{frame}
+\frametitle{Proposed System}
+\justifying
+The aim is to develop a machine learning--based system that predicts YouTube video virality by analyzing early engagement growth patterns.
+\vspace{0.2cm}
+\begin{itemize}
+    \item Analyze \textbf{temporal engagement patterns} (growth rates, velocities, acceleration) instead of raw counts.
+    \item Extract \textbf{17 engineered features} from time-series data including view acceleration, engagement ratio, and comment sentiment.
+    \item Train and compare \textbf{multiple ML models}: Random Forest, Gradient Boosting, and LSTM.
+    \item Solve the \textbf{cold-start problem} with synthetic data generation and a ``Zero History'' virtual starting point.
+    \item Address \textbf{class imbalance} using SMOTE oversampling.
+    \item Provide a \textbf{real-time dashboard} and REST API with probability scores and feature importance.
+\end{itemize}
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}
+\frametitle{Functional Requirements}
+\begin{itemize}
+    \item Accept YouTube video URLs and extract the 11-character Video ID.
+    \item Fetch real-time video statistics (views, likes, comments) via YouTube Data API v3.
+    \item Store periodic engagement snapshots in SQLite for time-series analysis.
+    \item Extract 17 temporal and sentiment-based features from collected data.
+    \item Predict virality using trained ML models and return a probability score (0--1).
+    \item Allow users to switch between models (Random Forest / Gradient Boosting) at prediction time.
+    \item Provide engagement history and feature importance charts on the dashboard.
+    \item Support model retraining via the \texttt{/train} API endpoint.
+\end{itemize}
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}
+\frametitle{Non-Functional Requirements}
+\begin{itemize}
+    \item \textbf{Performance}: Predictions returned in under 3 seconds via async FastAPI backend.
+    \item \textbf{Scalability}: Containerized with Docker for easy cloud deployment.
+    \item \textbf{Usability}: Intuitive single-page dashboard with visual gauges and charts.
+    \item \textbf{Reliability}: Async database operations via \texttt{aiosqlite} to prevent blocking.
+    \item \textbf{Security}: API keys stored in environment variables; input validation on all endpoints.
+    \item \textbf{Maintainability}: Modular architecture with separate packages for data, features, ML, and API.
+\end{itemize}
+\end{frame}
+
+%========================================================================================
+%   SECTION 4: METHODOLOGY
+%========================================================================================
+\section{Methodology}
+
+%------------------------------------------------
+\begin{frame}
+\frametitle{System Architecture}
+\centering
+\vspace{-0.2cm}
+\begin{tikzpicture}[
+    scale=0.72, transform shape,
+    node distance=0.4cm and 0.6cm,
+    frontend/.style={rectangle, draw=teal!70!black, fill=teal!12, text width=1.9cm, align=center, minimum height=0.75cm, rounded corners=3pt, font=\scriptsize\bfseries, line width=0.5pt},
+    backend/.style={rectangle, draw=accentblue!80!black, fill=accentblue!12, text width=1.9cm, align=center, minimum height=0.75cm, rounded corners=3pt, font=\scriptsize\bfseries, line width=0.5pt},
+    datastore/.style={rectangle, draw=orange!70!black, fill=orange!10, text width=1.9cm, align=center, minimum height=0.75cm, rounded corners=3pt, font=\scriptsize\bfseries, line width=0.5pt},
+    external/.style={rectangle, draw=red!60!black, fill=red!8, text width=1.9cm, align=center, minimum height=0.75cm, rounded corners=3pt, font=\scriptsize\bfseries, line width=0.5pt},
+    mlblock/.style={rectangle, draw=purple!70!black, fill=purple!10, text width=1.9cm, align=center, minimum height=0.75cm, rounded corners=3pt, font=\scriptsize\bfseries, line width=0.5pt},
+    arrow/.style={-{Stealth[length=1.5mm]}, semithick, gray!70!black},
+    biarrow/.style={{Stealth[length=1.5mm]}-{Stealth[length=1.5mm]}, semithick, gray!70!black},
+    lbl/.style={font=\tiny, fill=white, inner sep=1pt},
+]
+    % Row 1
+    \node[frontend] (user) {User / Browser};
+    \node[frontend, right=of user] (dashboard) {Dashboard\\{\tiny HTML/JS/CSS}};
+    \node[backend, right=of dashboard] (api) {FastAPI\\Backend};
+    \node[external, right=of api] (youtube) {YouTube\\API v3};
+
+    % Row 2
+    \node[datastore, below=0.7cm of dashboard] (db) {SQLite DB};
+    \node[backend, below=0.7cm of api] (extractor) {Feature\\Extractor};
+    \node[mlblock, right=of extractor] (model) {ML Models\\{\tiny RF/GB/LSTM}};
+
+    % Row 3
+    \node[backend, below=0.7cm of extractor] (sentiment) {VADER\\Sentiment};
+    \node[datastore, below=0.7cm of model] (models) {Saved Models};
+
+    % Arrows
+    \draw[arrow] (user) -- node[lbl, above] {URL} (dashboard);
+    \draw[biarrow] (dashboard) -- node[lbl, above] {REST} (api);
+    \draw[biarrow] (api) -- node[lbl, above] {Stats} (youtube);
+    \draw[biarrow] (api) -- node[lbl, left] {History} (db);
+    \draw[arrow] (api) -- node[lbl, right] {Data} (extractor);
+    \draw[arrow] (extractor) -- node[lbl, above] {Features} (model);
+    \draw[arrow] (extractor) -- node[lbl, left] {Text} (sentiment);
+    \draw[arrow] (sentiment.east) -| (extractor.south);
+    \draw[biarrow] (model) -- node[lbl, right] {Load} (models);
+    \draw[arrow] (model.north) -- ++(0,0.25) -| node[lbl, near start, above] {Result} (api.south east);
+\end{tikzpicture}
+
+\vspace{0.1cm}
+{\tiny
+\colorbox{teal!12}{\strut\;Frontend\;}
+\colorbox{accentblue!12}{\strut\;Backend\;}
+\colorbox{orange!10}{\strut\;Data Store\;}
+\colorbox{red!8}{\strut\;External API\;}
+\colorbox{purple!10}{\strut\;ML Engine\;}
+}
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}
+\frametitle{Technology Stack}
+\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\begin{table}
+    \centering
+    \begin{tabular}{l l l}
+    \toprule
+    \textbf{Layer} & \textbf{Technology} & \textbf{Purpose} \\
+    \midrule
+    Backend & Python 3.12, FastAPI & Async REST API \\
+    ML / Data Science & scikit-learn, TensorFlow & Model training \& inference \\
+    Class Imbalance & imbalanced-learn (SMOTE) & Minority class oversampling \\
+    Sentiment & VADER & Comment sentiment scoring \\
+    Database & SQLite + aiosqlite & Async time-series storage \\
+    YouTube Data & google-api-python-client & YouTube Data API v3 \\
+    Frontend & HTML5, CSS3, Chart.js & Dashboard \& visualization \\
+    Deployment & Docker, Docker Compose & Containerized deployment \\
+    \bottomrule
+    \end{tabular}
+    \caption{Technology Stack}
+    \label{tab:techstack}
+\end{table}
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}
+\frametitle{Modules}
+\small
+\begin{enumerate}
+    \item \textbf{Data Collection \& Storage}\\
+    {\footnotesize YouTube API integration, SQLite database (5 tables), and synthetic data generator for cold-start bootstrapping.}
+    \vspace{0.15cm}
+    \item \textbf{Feature Engineering}\\
+    {\footnotesize Extracts 17 temporal features: view velocity, acceleration, engagement ratio, early growth, peak detection (Gaussian-smoothed), and VADER sentiment analysis.}
+    \vspace{0.15cm}
+    \item \textbf{Machine Learning Pipeline}\\
+    {\footnotesize Trains Random Forest, Gradient Boosting (with probability calibration), and LSTM using SMOTE-balanced data; selects best model via F1-Score.}
+    \vspace{0.15cm}
+    \item \textbf{API \& Dashboard}\\
+    {\footnotesize FastAPI REST endpoints (\texttt{/predict}, \texttt{/health}, \texttt{/train}, \texttt{/history}); single-page web dashboard with viral meter, engagement charts, and model selector.}
+\end{enumerate}
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}
+\frametitle{DFD --- Level 0}
+\centering
+\vspace{0.8cm}
+\begin{tikzpicture}[
+    node distance=2.2cm,
+    entity/.style={rectangle, draw=black, fill=gray!10, minimum width=2cm, minimum height=0.9cm, font=\small\bfseries, line width=0.7pt},
+    process/.style={circle, draw=accentblue, fill=accentblue!12, minimum size=2.2cm, font=\footnotesize\bfseries, align=center, line width=0.7pt},
+    arrow/.style={-{Stealth[length=2.5mm]}, thick},
+    lbl/.style={font=\footnotesize, fill=white, inner sep=2pt},
+]
+    \node[entity] (user) {User};
+    \node[process, right=of user, xshift=0.8cm] (system) {YouTube\\Virality\\Predictor};
+    \node[entity, right=of system, xshift=0.8cm] (result) {Results};
+
+    \draw[arrow] (user) -- node[lbl, above] {Video URL} (system);
+    \draw[arrow] (system) -- node[lbl, above] {Probability,} node[lbl, below] {Classification} (result);
+\end{tikzpicture}
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}
+\frametitle{DFD --- Level 1}
+\centering
+\vspace{-0.2cm}
+\begin{tikzpicture}[
+    scale=0.7, transform shape,
+    node distance=0.35cm,
+    entity/.style={rectangle, draw=black, fill=gray!10, minimum width=1.5cm, minimum height=0.5cm, font=\scriptsize\bfseries, line width=0.6pt},
+    process/.style={circle, draw=accentblue, fill=accentblue!10, minimum size=0.9cm, font=\tiny\bfseries, align=center, line width=0.6pt},
+    datastore/.style={rectangle, draw=orange!70!black, fill=orange!8, minimum width=1.5cm, minimum height=0.4cm, font=\scriptsize, line width=0.6pt},
+    arrow/.style={-{Stealth[length=1.5mm]}, semithick},
+    biarrow/.style={{Stealth[length=1.5mm]}-{Stealth[length=1.5mm]}, semithick},
+    lbl/.style={font=\tiny, fill=white, inner sep=1pt},
+]
+    % External entity
+    \node[entity] (user) {User};
+
+    % Processes (vertical)
+    \node[process, below=0.45cm of user] (p1) {1.0\\Input};
+    \node[process, below=of p1] (p2) {2.0\\Fetch};
+    \node[process, below=of p2] (p3) {3.0\\History};
+    \node[process, below=of p3] (p4) {4.0\\Features};
+    \node[process, below=of p4] (p5) {5.0\\Predict};
+    \node[process, below=of p5] (p6) {6.0\\Display};
+
+    % Right-side entities and stores
+    \node[entity, right=1.8cm of p2] (yt) {YouTube API};
+    \node[datastore, right=1.8cm of p3] (db) {D1 SQLite DB};
+    \node[datastore, right=1.8cm of p5] (models) {D2 Models};
+    \node[entity, right=1.8cm of p6] (dash) {Dashboard};
+
+    % Flows
+    \draw[arrow] (user) -- node[lbl, right] {URL} (p1);
+    \draw[arrow] (p1) -- node[lbl, right] {ID} (p2);
+    \draw[biarrow] (p2) -- node[lbl, above] {Stats} (yt);
+    \draw[arrow] (p2) -- node[lbl, right] {Data} (p3);
+    \draw[biarrow] (p3) -- node[lbl, above] {Snapshots} (db);
+    \draw[arrow] (p3) -- node[lbl, right] {Series} (p4);
+    \draw[arrow] (p4) -- node[lbl, right] {17 feat.} (p5);
+    \draw[biarrow] (p5) -- node[lbl, above] {Model} (models);
+    \draw[arrow] (p5) -- node[lbl, right] {Prob.} (p6);
+    \draw[arrow] (p6) -- node[lbl, above] {JSON} (dash);
+    \draw[arrow] (p6.west) -- ++(-1.0, 0) |- node[lbl, near start, above] {Save} (db.west);
+\end{tikzpicture}
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}
+\frametitle{DFD --- Level 2 (Data Acquisition)}
+\centering
+\vspace{-0.1cm}
+{\small\textbf{Process 2.0 --- Fetch Live Stats}}
+\vspace{0.1cm}
+
+\begin{tikzpicture}[
+    scale=0.65, transform shape,
+    process/.style={circle, draw=accentblue, fill=accentblue!10, minimum size=0.9cm, font=\tiny\bfseries, align=center, line width=0.5pt},
+    entity/.style={rectangle, draw=black, fill=gray!10, minimum width=1.4cm, minimum height=0.45cm, font=\scriptsize\bfseries, line width=0.5pt},
+    arrow/.style={-{Stealth[length=1.5mm]}, semithick},
+    biarrow/.style={{Stealth[length=1.5mm]}-{Stealth[length=1.5mm]}, semithick},
+    lbl/.style={font=\tiny, fill=white, inner sep=1pt},
+]
+    \node[entity] (input) {Video URL};
+    \node[process, right=0.9cm of input] (p21) {2.1\\Parse};
+    \node[process, right=0.9cm of p21] (p22) {2.2\\Call API};
+    \node[process, right=0.9cm of p22] (p23) {2.3\\Parse};
+    \node[process, below=0.7cm of p22] (p24) {2.4\\Comments};
+    \node[entity, above=0.6cm of p22] (yt) {YouTube API};
+    \node[entity, right=0.9cm of p23] (out) {Live Stats};
+    \node[entity, right=0.9cm of p24] (cout) {Comments};
+
+    \draw[arrow] (input) -- node[lbl, above] {URL} (p21);
+    \draw[arrow] (p21) -- node[lbl, above] {ID} (p22);
+    \draw[biarrow] (p22) -- (yt);
+    \draw[arrow] (p22) -- node[lbl, above] {JSON} (p23);
+    \draw[arrow] (p22) -- (p24);
+    \draw[arrow] (p23) -- (out);
+    \draw[arrow] (p24) -- node[lbl, above] {Top 20} (cout);
+\end{tikzpicture}
+
+\vspace{0.2cm}
+\hrule
+\vspace{0.15cm}
+{\small\textbf{Process 4.0 --- Extract Features}}
+\vspace{0.1cm}
+
+\begin{tikzpicture}[
+    scale=0.65, transform shape,
+    process/.style={circle, draw=accentblue, fill=accentblue!10, minimum size=0.9cm, font=\tiny\bfseries, align=center, line width=0.5pt},
+    entity/.style={rectangle, draw=black, fill=gray!10, minimum width=1.3cm, minimum height=0.4cm, font=\scriptsize\bfseries, line width=0.5pt},
+    arrow/.style={-{Stealth[length=1.5mm]}, semithick},
+    lbl/.style={font=\tiny, fill=white, inner sep=1pt},
+]
+    \node[entity] (ts) {Time-series};
+    \node[process, right=0.7cm of ts] (p41) {4.1\\Velocity};
+    \node[process, right=0.7cm of p41] (p42) {4.2\\Accel.};
+    \node[process, right=0.7cm of p42] (p43) {4.3\\Engage.};
+    \node[process, below=0.5cm of p41] (p44) {4.4\\Peak};
+    \node[process, right=0.7cm of p44] (p45) {4.5\\VADER};
+    \node[process, right=0.7cm of p45] (p46) {4.6\\Assemble};
+    \node[entity, right=0.7cm of p46] (fv) {17 Features};
+
+    \draw[arrow] (ts) -- (p41);
+    \draw[arrow] (p41) -- (p42);
+    \draw[arrow] (p42) -- (p43);
+    \draw[arrow] (p41) -- (p44);
+    \draw[arrow] (p43.south) -- ++(0,-0.2) -| (p46.north);
+    \draw[arrow] (p44) -- (p45);
+    \draw[arrow] (p45) -- (p46);
+    \draw[arrow] (p46) -- (fv);
+\end{tikzpicture}
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}
+\frametitle{DFD --- Level 3 (Prediction \& Display)}
+\centering
+\vspace{-0.1cm}
+{\small\textbf{Process 5.0 --- ML Prediction}}
+\vspace{0.1cm}
+
+\begin{tikzpicture}[
+    scale=0.65, transform shape,
+    process/.style={circle, draw=purple!70!black, fill=purple!10, minimum size=0.9cm, font=\tiny\bfseries, align=center, line width=0.5pt},
+    entity/.style={rectangle, draw=black, fill=gray!10, minimum width=1.3cm, minimum height=0.4cm, font=\scriptsize\bfseries, line width=0.5pt},
+    datastore/.style={rectangle, draw=orange!70!black, fill=orange!8, minimum width=1.3cm, minimum height=0.35cm, font=\scriptsize, line width=0.5pt},
+    arrow/.style={-{Stealth[length=1.5mm]}, semithick},
+    lbl/.style={font=\tiny, fill=white, inner sep=1pt},
+]
+    \node[entity] (fv) {Features};
+    \node[process, right=0.7cm of fv] (p51) {5.1\\Load};
+    \node[process, right=0.7cm of p51] (p52) {5.2\\Scale};
+    \node[process, right=0.7cm of p52] (p53) {5.3\\Infer};
+    \node[process, right=0.7cm of p53] (p54) {5.4\\Classify};
+    \node[entity, right=0.7cm of p54] (pred) {Prediction};
+    \node[datastore, above=0.5cm of p51] (mstore) {D2 Models};
+
+    \draw[arrow] (fv) -- (p51);
+    \draw[arrow] (mstore) -- (p51);
+    \draw[arrow] (p51) -- node[lbl, above] {Model} (p52);
+    \draw[arrow] (p52) -- node[lbl, above] {Scaled} (p53);
+    \draw[arrow] (p53) -- node[lbl, above] {$\hat{p}$} (p54);
+    \draw[arrow] (p54) -- (pred);
+\end{tikzpicture}
+
+\vspace{0.25cm}
+\hrule
+\vspace{0.15cm}
+{\small\textbf{Process 6.0 --- Store \& Display}}
+\vspace{0.1cm}
+
+\begin{tikzpicture}[
+    scale=0.65, transform shape,
+    process/.style={circle, draw=teal!70!black, fill=teal!10, minimum size=0.9cm, font=\tiny\bfseries, align=center, line width=0.5pt},
+    entity/.style={rectangle, draw=black, fill=gray!10, minimum width=1.3cm, minimum height=0.4cm, font=\scriptsize\bfseries, line width=0.5pt},
+    datastore/.style={rectangle, draw=orange!70!black, fill=orange!8, minimum width=1.3cm, minimum height=0.35cm, font=\scriptsize, line width=0.5pt},
+    arrow/.style={-{Stealth[length=1.5mm]}, semithick},
+    lbl/.style={font=\tiny, fill=white, inner sep=1pt},
+]
+    \node[entity] (pred) {Prediction};
+    \node[process, right=0.8cm of pred] (p61) {6.1\\Save};
+    \node[process, right=0.8cm of p61] (p62) {6.2\\Snapshot};
+    \node[process, right=0.8cm of p62] (p63) {6.3\\Render};
+    \node[datastore, below=0.5cm of p61] (db1) {D1 predictions};
+    \node[datastore, below=0.5cm of p62] (db2) {D1 snapshots};
+    \node[entity, right=0.8cm of p63] (dash) {Dashboard};
+
+    \draw[arrow] (pred) -- (p61);
+    \draw[arrow] (p61) -- (p62);
+    \draw[arrow] (p62) -- (p63);
+    \draw[arrow] (p61) -- (db1);
+    \draw[arrow] (p62) -- (db2);
+    \draw[arrow] (p63) -- (dash);
+\end{tikzpicture}
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}
+\frametitle{Database Design}
+\centering
+\textbf{Normalization Level:} Third Normal Form
+
+\vspace{0.3cm}
+
+\begin{columns}[T]
+
+\column{0.48\textwidth}
+\centering
+\footnotesize
+\textbf{Videos}\\[3pt]
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{video\_id} & \textbf{title} & \textbf{channel} \\ \hline
+abc123 & My Video & TechCh \\ \hline
+def456 & Review & GameCh \\ \hline
+ghi789 & Tutorial & CodeAc \\ \hline
+\end{tabular}
+
+\vspace{0.35cm}
+
+\textbf{Comments}\\[3pt]
+\begin{tabular}{|l|l|c|}
+\hline
+\textbf{video\_id} & \textbf{text} & \textbf{sentiment} \\ \hline
+abc123 & Amazing! & 0.85 \\ \hline
+def456 & Not great & $-$0.40 \\ \hline
+ghi789 & Helpful & 0.60 \\ \hline
+\end{tabular}
+
+\column{0.48\textwidth}
+\centering
+\footnotesize
+\textbf{Engagement Snapshots}\\[3pt]
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|l|r|r|}
+\hline
+\textbf{video\_id} & \textbf{views} & \textbf{hours} \\ \hline
+abc123 & 5,000 & 6 \\ \hline
+abc123 & 15,000 & 12 \\ \hline
+abc123 & 80,000 & 24 \\ \hline
+\end{tabular}
+
+\vspace{0.35cm}
+
+\textbf{Predictions}\\[3pt]
+\begin{tabular}{|l|c|c|}
+\hline
+\textbf{video\_id} & \textbf{prob.} & \textbf{model} \\ \hline
+abc123 & 0.87 & GB \\ \hline
+def456 & 0.23 & RF \\ \hline
+ghi789 & 0.65 & GB \\ \hline
+\end{tabular}
+
+\end{columns}
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}
+\frametitle{Feature Extraction --- The 17 Features}
+\centering
+\vspace{-0.1cm}
+\tiny
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|c|p{3.2cm}|p{4.8cm}|}
+\hline
+\textbf{\#} & \textbf{Feature Name} & \textbf{Description} \\
+\hline
+1 & view\_growth\_rate & Views per hour ($\Delta$views / $\Delta$time) \\
+2 & like\_velocity & Likes per hour \\
+3 & comment\_velocity & Comments per hour \\
+4 & engagement\_ratio & (likes + comments) / views \\
+5 & view\_acceleration & 2nd derivative of views (virality hallmark) \\
+6 & like\_acceleration & Change in like velocity over time \\
+7 & engagement\_acceleration & Change in engagement ratio \\
+8 & early\_view\_growth & Growth rate in first 24 hours \\
+9 & peak\_velocity & Maximum growth rate (Gaussian-smoothed) \\
+10 & peak\_velocity\_timing & When peak occurred (hours since upload) \\
+11 & growth\_consistency & Standard deviation of growth rate \\
+12 & growth\_curve\_slope & Linear regression slope of growth \\
+13 & growth\_curve\_r2 & R\textsuperscript{2} goodness of linear fit \\
+14 & mean\_sentiment & Average VADER compound sentiment score \\
+15 & sentiment\_positivity\_ratio & Fraction of positive comments \\
+16 & hours\_observed & Total observation window (hours) \\
+17 & num\_snapshots & Number of data collection points \\
+\hline
+\end{tabular}
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}
+\frametitle{Algorithm --- Gradient Boosting (Default Model)}
+\begin{algorithm}[H]
+\caption{Gradient Boosting Classifier}
+\begin{algorithmic}[1]
+\scriptsize
+\STATE \textbf{Input:} Dataset $D=\{(x_i,y_i)\}_{i=1}^{n}$, $T=100$, $\eta=0.1$, depth $d=5$
+\STATE \textbf{Output:} Prediction $\hat{y}$
+
+\STATE Initialize $F_0(x) = \log\frac{p}{1-p}$ \hfill (log-odds of positive class)
+
+\FOR{$t = 1$ to $T$}
+    \STATE Compute pseudo-residuals: $r_i = y_i - \sigma(F_{t-1}(x_i))$
+    \STATE Fit regression tree $h_t$ to $\{(x_i, r_i)\}$
+    \STATE Subsample 80\% of data (stochastic boosting)
+    \STATE Update: $F_t(x) = F_{t-1}(x) + \eta \cdot h_t(x)$
+\ENDFOR
+
+\STATE \textbf{Calibration:} Isotonic regression to refine probabilities
+\STATE \textbf{Prediction:} $\hat{p} = \sigma(F_T(x))$
+\IF{$\hat{p} > 0.5$}
+    \STATE Viral
+\ELSE
+    \STATE Non-Viral
+\ENDIF
+\RETURN $\hat{p}$, Classification, Confidence $= \max(\hat{p}, 1-\hat{p})$
+
+\end{algorithmic}
+\end{algorithm}
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}
+\frametitle{Algorithm --- Random Forest}
+\begin{algorithm}[H]
+\caption{Random Forest Classifier}
+\begin{algorithmic}[1]
+\scriptsize
+\STATE \textbf{Input:} Dataset $D=\{(x_i,y_i)\}_{i=1}^{n}$, $B=200$ trees, $m=\lfloor\sqrt{17}\rfloor=4$ features/split
+\STATE \textbf{Output:} Prediction $\hat{y}$
+
+\FOR{$b = 1$ to $B$}
+    \STATE Draw bootstrap sample $D_b$ of size $n$ from $D$ (with replacement)
+    \STATE Grow decision tree $T_b$ on $D_b$:
+    \FOR{each node in $T_b$}
+        \STATE Randomly select $m$ features from 17 available
+        \STATE Find best split among selected features (Gini impurity)
+        \STATE Split node into two children
+    \ENDFOR
+\ENDFOR
+
+\STATE \textbf{Prediction (Majority Vote):}
+\STATE $\hat{p} = \frac{1}{B} \sum_{b=1}^{B} T_b(x)$ \hfill (fraction of trees voting Viral)
+\IF{$\hat{p} > 0.5$}
+    \STATE Viral
+\ELSE
+    \STATE Non-Viral
+\ENDIF
+\RETURN $\hat{p}$, Classification, Confidence $= \max(\hat{p}, 1-\hat{p})$
+
+\end{algorithmic}
+\end{algorithm}
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}
+\frametitle{Prediction Workflow}
+\footnotesize
+\begin{enumerate}
+    \setlength{\itemsep}{2pt}
+    \item Frontend sends \texttt{POST /predict} with \texttt{\{video\_url\}}.
+    \item Backend extracts 11-character Video ID from URL.
+    \item YouTube API call --- fetches \textbf{live stats} (views, likes, comments, top 20 comments).
+    \item Calculate \texttt{hours\_since\_publish} $ = \text{Now} - \text{Published\_At}$.
+    \item Query SQLite for historical snapshots.
+    \item \textbf{Zero History Fix}: If no history → inject virtual point \{views: 0, time: 0\}.
+    \item Merge: [Virtual Zero] + [Historical Snapshots] + [Current Live Stats].
+    \item Feature Extraction → 17 features.
+    \item Model Inference → probability (0.0 -- 1.0).
+    \item Classification: $P > 0.5 \Rightarrow$ \textbf{Viral}, else \textbf{Non-Viral}.
+    \item Save prediction + snapshot to database (async).
+    \item Return JSON response to frontend.
+\end{enumerate}
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}
+\frametitle{Implementation Details}
+\begin{itemize}
+    \setlength{\itemsep}{3pt}
+    \item \textbf{Backend}: Python 3.12, FastAPI (async, auto-generated Swagger docs at \texttt{/docs}).
+    \item \textbf{Database}: SQLite + \texttt{aiosqlite} for non-blocking async operations; 5 normalized tables.
+    \item \textbf{Sentiment}: VADER analyzer --- handles emojis, slang, capitalization.
+    \item \textbf{SMOTE}: Oversamples minority class (viral $\approx$ 20\%) before training.
+    \item \textbf{Scaling}: StandardScaler (zero mean, unit variance); fitted on training data.
+    \item \textbf{Persistence}: Models serialized with \texttt{joblib}; loaded at server startup.
+    \item \textbf{Dashboard}: SPA with glassmorphism design; Chart.js for charts.
+    \item \textbf{Deployment}: Docker (\texttt{docker-compose up -{}-build}), port 8000.
+\end{itemize}
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}
+\frametitle{Results and Analysis}
+\begin{itemize}
+    \setlength{\itemsep}{3pt}
+    \item \textbf{Gradient Boosting} (default) achieves F1-Score of \textbf{0.85--0.95} on cross-validation.
+    \item \textbf{Random Forest} achieves F1-Score of \textbf{0.80--0.92}.
+    \item Gradient Boosting is auto-selected based on F1-Score after 5-fold CV.
+    \item \textbf{Key finding}: \texttt{view\_acceleration} and \texttt{early\_view\_growth} are the two most important features.
+\end{itemize}
+
+\vspace{0.2cm}
+\footnotesize
+\renewcommand{\arraystretch}{1.3}
+\begin{table}
+    \centering
+    \begin{tabular}{l c c c c}
+    \toprule
+    \textbf{Model} & \textbf{Accuracy} & \textbf{Precision} & \textbf{Recall} & \textbf{F1-Score} \\
+    \midrule
+    Random Forest & 0.88 & 0.84 & 0.80 & 0.82 \\
+    \textbf{Gradient Boosting} & \textbf{0.93} & \textbf{0.91} & \textbf{0.89} & \textbf{0.90} \\
+    \bottomrule
+    \end{tabular}
+    \caption{Model Performance Comparison (5-Fold CV)}
+    \label{tab:results}
+\end{table}
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}
+\frametitle{Evaluation Metrics}
+\begin{itemize}
+    \setlength{\itemsep}{4pt}
+    \item \textbf{Accuracy}: $(TP + TN) / \text{Total}$ --- overall correctness.
+    \item \textbf{Precision}: $TP / (TP + FP)$ --- of predicted viral, how many were correct.
+    \item \textbf{Recall}: $TP / (TP + FN)$ --- of actual viral, how many were caught.
+    \item \textbf{F1-Score}: $2 \times \frac{P \times R}{P + R}$ --- harmonic mean; \textbf{primary metric}.
+    \item \textbf{ROC-AUC}: Area under the ROC curve --- discrimination across all thresholds.
+\end{itemize}
+
+\vspace{0.3cm}
+\begin{exampleblock}{Why F1-Score over Accuracy?}
+    With imbalanced data ($\sim$80\% non-viral), predicting ``Non-Viral'' for everything gives 80\% accuracy but 0\% recall. F1-Score penalizes this.
+\end{exampleblock}
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}
+\frametitle{Team Member Contributions}
+\centering
+\vspace{0.3cm}
+\renewcommand{\arraystretch}{1.4}
+\footnotesize
+\begin{table}
+    \centering
+    \begin{tabular}{c l l}
+    \toprule
+    \textbf{No.} & \textbf{Member Name} & \textbf{Contribution} \\
+    \midrule
+    1 & Abhinand Unnikrishnan & Data Collection \& YouTube API Integration \\
+    2 & Abhineeth N & Feature Engineering \& ML Model Training \\
+    3 & Amal A V & Sentiment Analysis \& Evaluation \\
+    4 & Arun Chidambaram L & API Development, Dashboard \& Testing \\
+    \bottomrule
+    \end{tabular}
+    \caption{Team Member Contributions}
+    \label{tab:team}
+\end{table}
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}
+\frametitle{Key Contributions}
+\begin{columns}[T]
+
+    \begin{column}{0.48\textwidth}
+        \begin{tcolorbox}[theoretical, title=Conceptual Contributions]
+        \footnotesize
+        \begin{itemize}
+            \setlength{\itemsep}{3pt}
+            \item \textbf{Temporal Feature Engineering}\\
+            17 features capturing growth dynamics.
+
+            \item \textbf{Multi-Criteria Labeling}\\
+           Weighted virality metric combining growth, engagement, and sentiment.
+
+            \item \textbf{Cold-Start Solution}\\
+            Virtual zero-point injection and synthetic data generation.
+        \end{itemize}
+        \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.48\textwidth}
+        \begin{tcolorbox}[conceptual, title=Technical Contributions]
+        \footnotesize
+        \begin{itemize}
+            \setlength{\itemsep}{3pt}
+            \item \textbf{Real-Time Prediction API}\\
+            Async FastAPI backend with sub-3s response.
+
+            \item \textbf{Ensemble Model Selection}\\
+            Automated RF, GB, LSTM training with F1-based selection.
+
+            \item \textbf{SMOTE + Calibration}\\
+            Class imbalance handling with probability calibration.
+        \end{itemize}
+        \end{tcolorbox}
+    \end{column}
+
+\end{columns}
+\end{frame}
+
+%========================================================================================
+%   SECTION 5: CONCLUSIONS AND FUTURE STUDY
+%========================================================================================
+\section{Conclusions and Future Study}
+
+\begin{frame}
+\frametitle{Conclusion}
+\justifying
+\begin{itemize}
+    \setlength{\itemsep}{4pt}
+    \item Successfully developed a full-stack ML system that predicts YouTube video virality using \textbf{temporal engagement patterns} rather than static metrics.
+    \item The system extracts \textbf{17 engineered features} and trains ensemble models achieving \textbf{F1-Scores of 0.85--0.95}.
+    \item \textbf{SMOTE oversampling}, \textbf{zero-history injection}, and \textbf{synthetic data generation} address critical challenges of class imbalance and cold-start.
+    \item \textbf{Gradient Boosting} with probability calibration consistently outperforms Random Forest as the default predictor.
+\end{itemize}
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}
+\frametitle{Future Scope}
+\justifying
+\begin{itemize}
+    \setlength{\itemsep}{3pt}
+    \item Add \textbf{channel-level features} (subscriber count, average performance) for contextual normalization.
+    \item Implement \textbf{thumbnail and title analysis} using computer vision and NLP.
+    \item Replace or augment LSTM with \textbf{attention mechanisms / Transformers}.
+    \item Extend to \textbf{multi-level classification} (Non-Viral / Mildly Viral / Highly Viral).
+    \item Add \textbf{real-time streaming predictions} via WebSockets for live monitoring.
+    \item Support \textbf{multilingual sentiment analysis} beyond English comments.
+\end{itemize}
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}
+\frametitle{Limitations}
+\justifying
+\begin{itemize}
+    \setlength{\itemsep}{3pt}
+    \item \textbf{Synthetic data bias}: Models may not capture all real-world patterns.
+    \item \textbf{YouTube API quota}: Limited to 10,000 units/day.
+    \item \textbf{Channel size not considered}: No subscriber-count normalization.
+    \item \textbf{Binary classification only}: Does not predict degrees of virality.
+    \item \textbf{English-centric sentiment}: VADER works best for English comments.
+    \item \textbf{Snapshot interval}: 6-hour gaps may miss rapid early changes.
+\end{itemize}
+\end{frame}
+
+%================================================
+%   REFERENCES
+%================================================
+\begin{frame}[allowframebreaks]
+\frametitle{References}
+\footnotesize
+\begin{thebibliography}{9}
+
+\bibitem{ref1}
+L. Breiman, ``Random Forests,'' \textit{Machine Learning}, vol.~45, no.~1, pp.~5--32, 2001.
+
+\bibitem{ref2}
+J. H. Friedman, ``Greedy Function Approximation: A Gradient Boosting Machine,'' \textit{Annals of Statistics}, vol.~29, no.~5, pp.~1189--1232, 2001.
+
+\bibitem{ref3}
+S. Hochreiter and J. Schmidhuber, ``Long Short-Term Memory,'' \textit{Neural Computation}, vol.~9, no.~8, pp.~1735--1780, 1997.
+
+\bibitem{ref4}
+C. Hutto and E. Gilbert, ``VADER: A Parsimonious Rule-Based Model for Sentiment Analysis of Social Media Text,'' in \textit{Proc.\ ICWSM}, 2014.
+
+\bibitem{ref5}
+N. V. Chawla et al., ``SMOTE: Synthetic Minority Over-sampling Technique,'' \textit{JAIR}, vol.~16, pp.~321--357, 2002.
+
+\bibitem{ref6}
+T. Chen and C. Guestrin, ``XGBoost: A Scalable Tree Boosting System,'' in \textit{Proc.\ KDD}, 2016.
+
+\bibitem{ref7}
+F. Pedregosa et al., ``Scikit-learn: Machine Learning in Python,'' \textit{JMLR}, vol.~12, pp.~2825--2830, 2011.
+
+\end{thebibliography}
+\end{frame}
+
+%================================================
+%   THANK YOU
+%================================================
+\begin{frame}
+\centering
+\vspace{1.5cm}
+{\Huge \textbf{Thank You}}\\[0.5cm]
+{\large Questions?}
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+
+\end{document}

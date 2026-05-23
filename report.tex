@@ -1,0 +1,906 @@
+\documentclass[12pt,a4paper,oneside]{report}
+
+\usepackage{indentfirst}
+\usepackage{times}
+\setlength\parindent{1cm}
+\renewcommand{\baselinestretch}{1.50}\normalsize
+\usepackage{anysize}
+\marginsize{1.25in}{.50in}{0.25in}{1in}
+\usepackage{graphics}
+\usepackage{graphicx}
+\usepackage{epsfig}
+\usepackage[fleqn]{amsmath}
+\usepackage{amsfonts}
+\usepackage[section]{placeins}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{pifont}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[force,almostfull]{textcomp}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\usepackage{truncate}
+\usepackage{nomencl} 
+\usepackage{acronym}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage[overload]{textcase}
+\usepackage{listings}
+\usepackage[paperwidth=612pt, paperheight=792pt,top=72pt, right=72pt,bottom=72pt,left= 72pt]{geometry}
+\renewcommand{\nomname}{List of Abbreviations}
+\usepackage{makeidx}
+\makeindex
+\makenomenclature
+\newcommand{\quotes}[1]{``#1''}
+\usepackage{titlesec}
+\titleformat{\chapter}[display]
+{\normalfont\Large\bfseries\centering}
+{\chaptertitlename\ \thechapter}{15pt}{\LARGE}
+\titleformat{\section}{\large\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{1em}{}
+\renewcommand{\chaptermark}[1]{\markboth{\emph{#1}}{}}
+
+\printnomenclature[5em]
+\pagestyle{fancy}
+%\headheight 1pt
+\renewcommand{\footrulewidth}{1.2pt}
+\renewcommand{\headrulewidth}{1.2pt}
+\rhead{\scriptsize {\leftmark}}
+
+\lhead{\small{College of Engineering Attingal \;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;}}
+\rfoot{\thepage}
+\cfoot{\empty}
+\lfoot{\small{Department of Computer Science and Engineering}}
+\renewcommand{\figurename}{Fig.}
+\renewcommand\bibname{References}
+\setlength{\arrayrulewidth}{1mm}
+\setlength{\tabcolsep}{18pt}
+\renewcommand{\arraystretch}{1.5}
+\begin{document}
+\begin{titlepage}
+\begin{center}
+\large{\textbf{PROJECT REPORT}}\\
+\large{\textbf{ON}}\\
+\begin{singlespace}
+\LARGE{\textbf{YOUTUBE VIRALITY PREDICTOR}}\\
+\end{singlespace}
+
+\large{\textit{Submitted By }}\\
+\textbf{ABHINAND UNNIKRISHNAN      (CEA22CS004)}\\
+\textbf{ABHINEETH N    (CEA22CS005)}\\
+\textbf{AMAL A V     (CEA22CS012)}\\
+\textbf{ARUN CHIDAMBARAM L   (LCEA22CS054)}\\
+\textit{under the esteemed guidance of}\\
+\large{\textit{\textbf{Mrs. DANCY KURIAN}}}\\
+\textit{Assistant Professor}\\
+\large{\textit{Department of Computer Science and Engineering}}\\
+
+\begin{figure}[!htbp]
+\begin{center}
+\epsfig{width=2in, file=logo(1).jpeg}
+\end{center}
+\end{figure}
+\begin{singlespace}
+\textbf{MARCH 2026\\DEPARTMENT OF COMPUTER SCIENCE AND ENGINEERING\\COLLEGE OF ENGINEERING ATTINGAL,\\ THIRUVANANTHAPURAM PIN: 695 101,\\http://www.ceattingal.ac.in}
+\end{singlespace}
+\end{center}
+
+\end{titlepage}
+
+\renewcommand\bibname{References}
+\begin{titlepage}
+\begin{center}
+%\Large{\textbf{ SEMINAR REPORT ON}}\\
+
+
+
+\large{\textbf{A PROJECT REPORT ON}}\\
+\begin{singlespace}
+\LARGE{\textbf{YOUTUBE VIRALITY PREDICTOR}}\\
+\end{singlespace}
+\large{\textit{Submitted By }}\\
+\textbf{ABHINAND UNNIKRISHNAN      (CEA22CS004)}\\
+\textbf{ABHINEETH N    (CEA22CS005)}\\
+\textbf{AMAL A V     (CEA22CS012)}\\
+\textbf{ARUN CHIDAMBARAM L   (LCEA22CS054)}\\
+\textit{under the esteemed guidance of}\\
+\large{\textit{\textbf{Mrs. DANCY KURIAN}}}\\
+%\textit{(Assistant Professor)}\\
+\begin{singlespace}
+\large{\textit{In partial fulfillment of the requirements for the award of the degree}\\
+\large{ \textit{of}}\\
+\large{\textit{Bachelor of Technology} }\\
+\large{\textit{in}}\\
+\large{\textit{Computer Science and Engineering}}\\
+\large{\textit{of}}\\
+\large{\textit{ APJ Abdul Kalam Technological University}}}\\
+\end{singlespace}
+\begin{figure}[!htbp]
+\begin{center}
+\epsfig{width=1.3in, file=logo(1).jpeg}
+\end{center}
+\end{figure}
+\begin{singlespace}
+%\thispagestyle{fancy}
+\textbf{MARCH 2026\\DEPARTMENT OF COMPUTER SCIENCE AND ENGINEERING\\COLLEGE OF ENGINEERING ATTINGAL,\\ THIRUVANANTHAPURAM PIN: 695 101,\\http://www.ceattingal.ac.in}
+\end{singlespace}
+\end{center}
+\end{titlepage}
+
+\begin{titlepage}
+\begin{center}
+
+\large{\textbf{DEPARTMENT OF COMPUTER SCIENCE AND ENGINEERING}}\\
+\large{\textbf{COLLEGE OF ENGINEERING ATTINGAL\\THIRUVANANTHAPURAM PIN: 695 101}}\\
+\end{center}
+\begin{figure}[!htbp]
+\begin{center}
+\epsfig{width=2in, file=logo(1).jpeg}
+\end{center}
+\end{figure}
+\begin{center}
+\large{\textbf{C E R T I F I C A T E}}\\
+\end{center}
+\begin{spacing}{1.5}
+This is to certify that the project report titled \textbf{YOUTUBE VIRALITY PREDICTOR} is a bona fide record of the \textbf{CS492 Project} presented by \textbf{ABHINAND UNNIKRISHNAN} (CEA22CS004), \textbf{ABHINEETH N} (CEA22CS005), \textbf{AMAL A V} (CEA22CS012), and \textbf{ARUN CHIDAMBARAM L} (LCEA22CS054),
+Eighth Semester B. Tech. Computer Science \& Engineering students, under our guidance and
+supervision, in partial fulfillment of the requirements for the award of the degree \textbf{B. Tech. Computer Science \& Engineering} of \textbf{APJ Abdul Kalam Technological University}.
+\end{spacing}
+\begin{tabbing}
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\= xxxxxxxxxxxxxxxxxxxx\= \kill
+\hspace{.15in}{\bf Guide} \>\hspace{-.7in}{\bf Co-ordinator}\hspace{1.4in}{\bf  HoD  } \\
+\end{tabbing}
+\begin{tabbing}
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\= xxxxxxxxxxxxxxxxxxxxx\= \kill
+%\vspace{0.1in}\\
+\hspace{.15in}{\bf{Mrs. Dancy Kurian}}   \>\hspace{-.7in}{\bf{Mrs. Greeshma N Gopal}} \hspace{0.55 in}{\bf{Mrs. Dancy Kurian}}\\
+\hspace{.15in}Assistant Professor    \>\hspace{-.7in}Assistant Professor\>\hspace{-.1in}Assistant Professor\\
+\hspace{.1in}Dept. of Computer Engg \>\hspace{-.75in}Dept. of Computer Engg \>\hspace{-.09in}Dept. of Computer Engg \\
+
+\end{tabbing}
+\end{titlepage}
+
+
+\begin{titlepage}
+\pagenumbering{roman}
+%\addtocounter{page}{4}
+\setcounter{page}{4}
+\section*{\begin{center} \Large{ACKNOWLEDGEMENT}\end{center}}
+\thispagestyle{plain}
+
+
+%{$\;\;\;\:$}
+This work would not have been possible without the support of many people. First and
+the foremost, we give thanks to Almighty God who gave us the inner strength, resource and ability to complete our project successfully.
+\par
+We would like to thank \textbf{Dr. Suma L S}, our Principal, who has provided us with the best
+facilities and atmosphere for project completion and presentation. We would also like to thank our HoD \textbf{Mrs. Dancy Kurian} (Assistant Professor, Department of Computer Science and Engineering), our project coordinator \textbf{Mrs. Greeshma N Gopal} (Assistant Professor, Department of Computer Science and Engineering), and our guide \textbf{Mrs. Dancy Kurian} (Assistant Professor, Department of Computer Science and Engineering) for the help extended and also for the encouragement and support given to us
+while doing the project.
+\par
+We would like to thank our dear friends for extending their cooperation and encouragement
+throughout the project work, without which we would never have completed the project this well.
+Thank you all for your love and also for being very understanding.
+\end{titlepage}
+\newpage
+
+
+\section*{\begin{center}\Large ABSTRACT\end{center}}
+
+\thispagestyle{plain}
+The YouTube Virality Predictor is an end-to-end machine learning system designed to estimate the probability of a video going viral based on its early engagement metrics. Unlike simple view counters, this system analyzes the rate of change (first and second derivatives) of views, likes, and comments to detect exponential growth patterns characteristic of viral content.
+\par
+The system is built as a modular Python application with a FastAPI backend and a modern HTML/JS dashboard. This web application mainly focuses on helping users to predict the virality of any YouTube video by providing its URL. The core feature relies on a Feature Engineering Engine that converts raw time-series data into predictive features like growth rates, acceleration, and engagement ratios. Machine Learning models such as Random Forest, Gradient Boosting, and LSTM are employed to perform the classification.
+\par
+
+\textbf{Keywords:} Machine Learning,\; Virality Prediction,\; Feature Engineering,\; FastAPI,\; Random Forest.
+
+ 
+
+
+
+%\thispagestyle{fancy}
+\pagestyle{plain}
+\tableofcontents
+\pagestyle{plain}
+\listoffigures
+
+\renewcommand{\baselinestretch}{1.5}\normalsize
+
+\def\addsymbol #1: #2#3{\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;$#1$ \> \;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\; \parbox{5in}{#2}\\}
+
+\renewcommand*\thesection{\thechapter.\arabic{section}}
+\newpage
+\pagestyle{fancy}
+\headheight 26pt
+\renewcommand{\footrulewidth}{1.2pt}
+\renewcommand{\headrulewidth}{1.2pt}
+\rhead{\scriptsize {\leftmark}}
+
+\chapter{INTRODUCTION}
+\label{intro}
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+%\hspace{0.1in}par
+
+\par
+Analyzing digital content and predicting its future performance has become a major challenge and a demanding task in the current era of social media. YouTube, being one of the largest video-sharing platforms, hosts millions of videos where only a tiny fraction achieves "viral" status. The YouTube Virality Predictor is an end-to-end machine learning system designed to estimate the probability of a video going viral based on its early engagement metrics.
+\par
+Unlike simple view counters that just log the current statistics, this system goes a step further to analyze the rate of change (first and second derivatives) of views, likes, and comments. This allows the system to detect exponential growth patterns that are characteristic of viral content. The project is developed using a FastAPI backend integrated with various Machine Learning models like Random Forest and Gradient Boosting.
+\par
+The objective of this project is to automate the prediction of YouTube video virality. It involves data collection via the YouTube Data API, feature extraction to analyze growth rates and acceleration, and deploying an interactive web dashboard for real-time inference. Users can access the web application, input a YouTube video URL, and immediately receive a viral probability score along with detailed analytics.
+
+\chapter{PROBLEM STATEMENT}
+
+\section{Problem Statement}
+\par Predicting video virality on platforms like YouTube is inherently difficult because engagement can skyrocket unexpectedly. Traditional metrics only show current view counts and fail to capture the momentum or trajectory of a video's performance. There is no comprehensive tool that effectively measures the acceleration of engagement to predict future virality accurately.
+\subsection{Existing System}
+Existing systems rely heavily on static snapshots—current views, total likes, or comments—without considering the time dimension. If a video gets a million views over ten years, it is not "viral" in the same way a video getting a million views in five hours is. Existing applications lack the ability to calculate first and second derivatives of these metrics over time.
+
+\section{Objective}
+ The objective is to build a web app to estimate the probability of a video going viral using machine learning.
+ \begin{itemize}
+\item It considers the rate of change of views, likes, and comments.
+\item It solves the "Zero History" problem by synthetically evaluating metrics from the publish time.
+\item It allows for real-time model switching (e.g., Random Forest vs. Gradient Boosting) to compare predictions.
+\item It provides an interactive dashboard with a "Viral Meter" and engagement history charts.
+ \end{itemize}
+
+\chapter{LITERATURE SURVEY}
+
+\section{Case Study 1}
+\subsubsection{Machine Learning for Social Media Analytics - Pedregosa et al.[1]}
+
+\par Machine learning has increasingly been applied to social media platform data to identify patterns in user engagement. Analyzing the initial hours of a post or a video can provide significant indicators of its long-term success. Popular models used in this domain include Random Forests and Gradient Boosting Trees because they handle non-linear relationships well and offer high interpretability. Feature engineering plays a critical role, where temporal features (e.g., views per hour) are often more predictive than absolute counts.
+\par The study demonstrates that ensemble methods such as Random Forest and Gradient Boosting consistently outperform single classifiers like Logistic Regression for social media trend prediction tasks. The scikit-learn library provides a unified API for these algorithms, enabling rapid prototyping and cross-validation grid search for hyperparameter tuning. Class imbalance, a common issue where viral content is rare, can be effectively addressed using techniques like SMOTE (Synthetic Minority Over-sampling Technique).
+\begin{itemize}
+    \item Random Forests offer robustness against overfitting through bagging and feature randomization.
+    \item Gradient Boosting builds trees sequentially, correcting errors of previous trees, enabling higher accuracy on complex patterns.
+    \item StandardScaler normalization is critical before training to ensure that features with large magnitudes do not dominate the learning.
+\end{itemize}
+
+\section{Case Study 2}
+\subsubsection{Sentiment Analysis on YouTube Comments - Hutto \& Gilbert[2]}
+
+\par Sentiment analysis is another crucial dimension of predicting virality. The emotional tone of comments---whether overly positive, negative, or controversial---can drive further engagement. Tools like VADER (Valence Aware Dictionary and sEntiment Reasoner) are specifically optimized for social media text and can effectively extract sentiment polarity. Incorporating features like mean sentiment and positivity ratio into machine learning models provides a qualitative layer to the quantitative engagement metrics.
+\par VADER is a rule-based model that combines a lexicon of sentiment-related words with grammatical and syntactical rules. It handles punctuation emphasis (e.g., ``AMAZING!!!''), capitalization, degree modifiers (``very'', ``extremely''), negation, and even emoji sentiment. The compound score ranges from $-1$ (most negative) to $+1$ (most positive). In our project, this compound score is aggregated across all comments on a video to produce \texttt{mean\_sentiment} and \texttt{positive\_ratio} features that are fed directly into the ML models.
+\begin{itemize}
+    \item VADER provides a compound score from $-1$ to $+1$ for each comment.
+    \item Weighted averaging by comment like count gives more influence to popular opinions.
+    \item Sentiment variance is a useful indicator of polarizing content, which often correlates with virality.
+\end{itemize}
+
+\section{Case Study 3}
+\subsubsection{FastAPI for High-Performance Backends - Sebasti\'{a}n Ram\'{i}rez[3]}
+\par FastAPI is a modern, fast (high-performance), web framework for building APIs with Python 3.7+ based on standard Python type hints. It is built on Starlette for the web parts and Pydantic for the data validation parts, making it one of the fastest Python frameworks available. Its built-in support for asynchronous programming (\texttt{async/await}) makes it ideal for applications that require concurrent operations, such as dealing with non-blocking database queries (via \texttt{aiosqlite}) and making external API calls (like to the YouTube Data API) without blocking the main thread.
+\par FastAPI automatically generates interactive API documentation (Swagger UI at \texttt{/docs}) from the Python function signatures and Pydantic models. This eliminates the need for manually maintaining API specifications. Dependency injection and lifespan management allow for clean initialization and shutdown of resources like database connections and ML model loading.
+\begin{itemize}
+    \item Built on ASGI (Asynchronous Server Gateway Interface) via Uvicorn for high concurrency.
+    \item Pydantic models provide automatic request/response validation and serialization.
+    \item Auto-generated interactive Swagger documentation at the \texttt{/docs} endpoint.
+\end{itemize}
+
+\section{Case Study 4}
+\subsubsection{YouTube Data API v3 for Video Analytics - Google Developers[4]}
+\par The YouTube Data API v3 allows applications to retrieve video metadata, statistics (views, likes, comments), and comment threads programmatically. It uses a quota-based system with a daily limit of 10,000 units. Each \texttt{videos.list} call costs 1 unit, while \texttt{commentThreads.list} costs approximately 1 unit per page. Our system integrates this API to fetch real-time statistics for any public YouTube video, parse the \texttt{published\_at} timestamp (ISO 8601 format), and retrieve top-level comments for sentiment analysis.
+\begin{itemize}
+    \item Provides real-time access to view count, like count, and comment count.
+    \item Returns the \texttt{published\_at} field used for computing hours since publish.
+    \item Daily quota of 10,000 units requires caching strategies (SQLite) to minimize redundant API calls.
+\end{itemize}
+
+\section{Case Study 5}
+\subsubsection{SQLite and aiosqlite for Lightweight Async Databases - Amite[5]}
+\par SQLite is a self-contained, serverless, zero-configuration database engine. When paired with \texttt{aiosqlite}, it provides a fully asynchronous interface compatible with Python's \texttt{asyncio} event loop. This makes it an ideal choice for lightweight web applications that need persistent storage without the overhead of deploying a full database server like PostgreSQL or MySQL.
+\par In our project, SQLite stores five tables: \texttt{videos} (metadata), \texttt{engagement\_snapshots} (time-series data), \texttt{comments} (text data for sentiment), \texttt{predictions} (inference log), and \texttt{labels} (training labels). Indexes on \texttt{(video\_id, timestamp)} ensure fast time-series queries.
+\begin{itemize}
+    \item Zero-configuration, file-based database suitable for single-server deployments.
+    \item \texttt{aiosqlite} wraps SQLite3 for non-blocking async operations within FastAPI.
+    \item Supports UPSERT operations (\texttt{ON CONFLICT}) for idempotent data insertion.
+\end{itemize}
+
+\section{Case Study Analysis}
+\par The detailed analysis of various case studies provided specific insights into the architecture and toolkits required for our project. From Case Study 1, it is evident that employing Random Forest algorithms helps effectively analyze social media trends over varying time periods. Case Study 2 emphasizes the necessity of robust NLP preprocessing when incorporating sentiment data, suggesting the use of lightweight parsers such as VADER. Case Study 3 outlines the benefits of using a highly concurrent framework like FastAPI over traditional monolithic frameworks like Django for inference engines. Case Studies 4 and 5 demonstrate the practical aspects of external data sourcing and lightweight database management.
+
+
+\chapter{PROPOSED SYSTEM}
+
+\section{Solution}
+
+\par The aim is to develop a web application with an integrated Machine Learning backend. The main functions are as follows:
+
+\begin{itemize}
+    \item \textbf{Data Layer}: Collects data from the YouTube API and stores it in a SQLite database using asynchronous operations (aiosqlite).
+    \item \textbf{Feature Engineering}: Calculates growth rates and acceleration, along with engagement ratios.
+    \item \textbf{Machine Learning Models}: Employs Random Forest, Gradient Boosting, and LSTM models, with data processed by scikit-learn pipelines.
+    \item \textbf{Frontend Dashboard}: A responsive, single-page application built with HTML5, CSS3, and JavaScript, featuring Chart.js for data visualization.
+\end{itemize}
+
+\section{Feasibility Study}
+\subsection{Technical Feasibility}
+The system uses well-established technologies like Python, FastAPI, scikit-learn, and SQLite. The integration of the YouTube Data API is straightforward. Hardware requirements are minimal for inference, making it technically feasible.
+\subsection{Social Feasibility}
+With the massive creator economy on YouTube, a tool predicting virality is highly beneficial for content creators and marketers, ensuring social acceptance.
+\subsection{Schedule Feasibility}
+The project is modularized into backend API, ML training pipeline, and frontend dashboard, allowing for parallel development and timely completion.
+\subsection{Operational Feasibility}
+The web-based dashboard provides an intuitive interface, requiring no special training for end users. The backend API automates the complex ML processes.
+\subsection{Economic Feasibility}
+The system relies on open-source technologies (Python, scikit-learn, FastAPI) and free tiers of cloud APIs (YouTube Data API), ensuring cost-effectiveness.
+
+\chapter{SOFTWARE REQUIREMENT SPECIFICATION}
+\section{Overall Description}
+The system is a predictive analytics tool for YouTube videos. It accepts a video URL, fetches its current statistics, computes historical and current growth rates using synthetic data generation if necessary, and returns a viral probability scored by trained Machine Learning models.
+
+\subsection{Product Perspective}
+The project acts as a standalone web application where the frontend communicates with the FastAPI backend. The backend manages the database, ML inference, and external API requests.
+
+\subsection{Product Functions}
+\begin{itemize}
+    \item  \textbf{Predict Virality}: Analyzes a video URL and returns a viral probability score and classification.
+    \item \textbf{Model Switching}: Allows users to select between different algorithms (e.g., Gradient Boosting vs Random Forest) in real-time.
+    \item \textbf{Historical Tracking}: Stores engagement snapshots in a database to track video performance over time.
+    \item \textbf{Sentiment Analysis}: Evaluates the sentiment of video comments using VADER.
+\end{itemize}
+
+\section{External Interface Requirements}
+\subsection{User Interfaces}
+The UI is a Single Page Application (SPA) designed with CSS3 (Glassmorphism aesthetics) and Vanilla JS. It includes a Viral Meter (animated SVG gauge) and interactive charts (Chart.js) to display View/Like/Comment histories and feature importances.
+\subsection{Software Interfaces}
+- \textbf{Database}: SQLite (async via aiosqlite)\\
+- \textbf{External API}: YouTube Data API v3\\
+- \textbf{Backend Framework}: FastAPI (Python)
+
+\chapter{SYSTEM DESIGNS}
+\section{Design}
+The system architecture follows a layered structured approach to separate concerns between data collection, machine learning, and API distribution. 
+In System design, a structural framework for the entire system is created. It is the high-level strategy for solving the problem and building a solution. It includes the decision about the organization of the system into subsystems, the allocation of subsystems to hardware and software components, and major conceptual and policy decisions that form the framework for the detailed design.
+In detailed design, each group is studied in detail and the internal operations are decided. Based on this, the data structures and the programming language to be used are decided. 
+
+\section{ARCHITECTURE DIAGRAM}
+\begin{figure}[!htbp]
+\begin{center}
+\epsfig{width=6 in, file=architecture diagram.png} % Placeholder
+\caption{Architectural diagram}
+\end{center}
+\end{figure}
+\par 
+Main components of System Architecture are :
+\begin{itemize}
+    \item \textbf{Client (Web Dashboard)}: Single-page application rendering the UI and charts, sending JSON requests to the API. 
+    \item \textbf{API (FastAPI Backend)}: Orchestrates the prediction flow, handles health checks, and triggers model retraining. 
+    \item \textbf{ML Layer (Inference Engine)}: Contains the Feature Extractor, Random Forest, Gradient Boosting, and LSTM models.
+    \item \textbf{Data Layer}: Data Collector and SQLite database. Interacts with the YouTube Data API.
+\end{itemize}
+
+\section{USE-CASE DIAGRAM}
+\par Use case diagrams model the functionality of a system using actors and use cases. Use cases are a set of actions, services, and functions that the system needs to perform.
+
+\textbf{Actors}:
+\begin{itemize}
+    \item User
+    \item System Administrator (Admin)
+\end{itemize}
+
+\textbf{User can:}
+\begin{itemize}
+    \item Submit a Video URL for analysis
+    \item View Viral Probability and Classifications
+    \item View Chart visualizations for Engagement History
+    \item Switch between different ML models
+\end{itemize}
+
+\textbf{Admin can:}
+\begin{itemize}
+    \item Trigger model retraining
+    \item Check system health and loaded models
+\end{itemize}
+
+\begin{center}
+\epsfig{width=5 in, file=usecase_diagram.png} % Placeholder
+\caption{Use Case Diagram}
+\end{center}
+\end{figure}
+\label{Use case Diagram}
+
+
+\section{DATA FLOW DIAGRAM (DFD)}
+The data flow diagram (DFD) is used for classifying system requirements to major transformations that will become programs in system design. This is the starting point of the design phase that functionally decomposes the required specifications down to the lower level of details.\newline
+\textbf{Bubbles}: Represent the data transformations.\newline
+\textbf{Lines}: Represent the logic flow of data.\newline
+\textbf{Data Stores}: Represent the repositories of data in the system (e.g., SQLite database).
+
+\subsection{Level 0 DFD}
+\par The Level 0 DFD (Context Diagram) shows the entire system as a single process with the external entities: User, YouTube Data API, and the SQLite Database. The User provides a Video URL, and receives the Prediction Result. The system interacts with YouTube API to fetch statistics and with the database to store and retrieve engagement snapshots.
+\begin{figure}[!htbp]
+\begin{center}
+\epsfig{width=5 in, file=dfd_level_0.png} % Placeholder
+\caption{Level 0 DFD of YouTube Virality Predictor}
+\end{center}
+\end{figure}
+
+\subsection{Level 1 DFD}
+\par The Level 1 DFD decomposes the system into four major processes: (1) Data Collection --- fetches video data from the YouTube API; (2) Feature Extraction --- computes growth rates, acceleration, and sentiment; (3) ML Prediction --- runs the trained model on extracted features; (4) Result Rendering --- sends the JSON response to the client dashboard.
+\begin{figure}[!htbp]
+\begin{center}
+\epsfig{width=6 in, file=dfd_level_1.png} % Placeholder
+\caption{Level 1 DFD}
+\end{center}
+\end{figure}
+
+\subsection{Level 2 DFD}
+\par The Level 2 DFD further decomposes the Feature Extraction process into sub-processes: (2.1) Growth Rate Calculator --- computes $\Delta Views / \Delta Time$; (2.2) Acceleration Calculator --- computes second derivative; (2.3) Engagement Ratio Calculator --- computes $(Likes + Comments) / Views$; (2.4) Sentiment Analyzer --- runs VADER on comments; (2.5) Feature Aggregator --- compiles all 17 features into a single vector for the ML model.
+\begin{figure}[!htbp]
+\begin{center}
+\epsfig{width=6 in, file=dfd_level_2.png} % Placeholder
+\caption{Level 2 DFD}
+\end{center}
+\end{figure}
+
+\section{MODULES}
+
+% First Module
+\subsection{Prediction Module}
+\subsubsection{Client Side}
+\textbf{Input} : Video URL and Model choice \\
+\hspace*{0.85cm} \textbf{Output} : Viral probability, classification, confidence, feature importance chart.
+\begin{enumerate}
+    \item Start.
+    \item User enters a YouTube Video URL in the dashboard input field.
+    \item User optionally selects a model from the dropdown (populated via \texttt{/health}).
+    \item Client sends a \texttt{POST /predict} JSON request with \texttt{video\_url} and \texttt{model}.
+    \item If an error occurred, display the error message in the UI.
+    \item If success, render the Viral Meter gauge, classification label, engagement history charts (Chart.js), and feature importance bar chart.
+    \item Stop.
+\end{enumerate}
+\subsubsection{Server Side}
+\textbf{Input} : JSON Request (video\_url, model) \\
+\hspace*{0.92cm}\textbf{Output} : JSON Response (viral\_probability, classification, confidence, features, feature\_importance, engagement\_history)
+\begin{enumerate}
+    \item Start.
+    \item Validate the request body using Pydantic \texttt{PredictionRequest} schema.
+    \item Extract the Video ID from the URL using regex parsing.
+    \item Fetch video statistics, metadata, and comments from the YouTube Data API.
+    \item Parse the \texttt{published\_at} field and calculate \texttt{hours\_since\_publish}.
+    \item Query the database for historical engagement snapshots.
+    \item If no history exists, inject a synthetic Start Node \{views: 0, time: 0\} (Zero History fix).
+    \item Pass the snapshots and comments to the \texttt{FeatureExtractor} to compute 17 features.
+    \item Feed the feature vector to the selected ML model (\texttt{training\_pipeline.predict()}).
+    \item Build the \texttt{PredictionResponse} JSON and return with status 200.
+    \item Asynchronously store the prediction in the database for logging.
+    \item If YouTube API error, return 500. If video not found, return 404.
+    \item Stop.
+\end{enumerate}
+
+% Second Module
+\subsection{Data Collection Module}
+\subsubsection{Client Side}
+\textbf{Input} : Video URL \\
+\hspace*{0.85cm} \textbf{Output} : Confirmation of video tracking
+\begin{enumerate}
+    \item Start.
+    \item User submits a new video URL for tracking.
+    \item Client sends the URL to the API.
+    \item If success, display confirmation that the video is now being tracked.
+    \item Stop.
+\end{enumerate}
+\subsubsection{Server Side}
+\textbf{Input} : Video URL or ID \\
+\hspace*{0.92cm}\textbf{Output} : Stored video metadata and initial engagement snapshot
+\begin{enumerate}
+    \item Start.
+    \item Fetch full video data from YouTube API (metadata, statistics, comments).
+    \item Save video metadata to the \texttt{videos} table in SQLite.
+    \item Save the initial engagement snapshot to \texttt{engagement\_snapshots} table.
+    \item Save comments to the \texttt{comments} table for sentiment analysis.
+    \item Return success response with video data summary.
+    \item Stop.
+\end{enumerate}
+
+% Third Module
+\subsection{Feature Extraction Module}
+\textbf{Input} : List of engagement snapshots (time-series) and comments \\
+\textbf{Output} : Dictionary of 17 predictive features
+\begin{enumerate}
+    \item Start.
+    \item Sort snapshots by \texttt{hours\_since\_publish} in ascending order.
+    \item Extract time-series arrays: hours, views, likes, comments.
+    \item Calculate temporal differences ($\Delta hours$, $\Delta views$, $\Delta likes$).
+    \item Compute growth rates: $view\_growth\_rate = \Delta views / \Delta hours$.
+    \item Compute accelerations (second derivatives): $\Delta(growth\_rate) / \Delta hours$.
+    \item Compute engagement ratio: $(likes + comments) / views$.
+    \item Run Gaussian smoothing and detect peak velocity and its timing.
+    \item Perform linear regression on views vs. hours to get slope and $R^2$.
+    \item Run VADER sentiment analysis on comments to get \texttt{mean\_sentiment} and \texttt{positive\_ratio}.
+    \item Compile all 17 features into a NumPy array for model input.
+    \item Stop.
+\end{enumerate}
+
+% Fourth Module
+\subsection{Model Training Module}
+\textbf{Input} : Labeled dataset (features + is\_viral labels) \\
+\textbf{Output} : Trained \texttt{.joblib} model files
+\begin{enumerate}
+    \item Start.
+    \item Load labeled videos and their engagement snapshots from the database.
+    \item Extract features for each video using \texttt{FeatureExtractor}.
+    \item Standardize features using \texttt{StandardScaler}.
+    \item Handle class imbalance using SMOTE oversampling.
+    \item For each model (Random Forest, Gradient Boosting): perform Grid Search with cross-validation to find optimal hyperparameters.
+    \item Save trained models as \texttt{.joblib} files in the \texttt{models/} directory.
+    \item Return training metrics (accuracy, F1-score, cross-validation results).
+    \item Stop.
+\end{enumerate}
+
+% Fifth Module
+\subsection{Health Check Module}
+\subsubsection{Client Side}
+\textbf{Input} : None \\
+\hspace*{0.85cm} \textbf{Output} : System status, list of available models
+\begin{enumerate}
+    \item Start.
+    \item On page load, client sends \texttt{GET /health} request.
+    \item Populate the model selector dropdown with the list of available models.
+    \item Display system health indicator.
+    \item Stop.
+\end{enumerate}
+\subsubsection{Server Side}
+\textbf{Input} : None \\
+\hspace*{0.92cm}\textbf{Output} : JSON with status, models\_available, database\_connected, youtube\_api\_configured
+\begin{enumerate}
+    \item Iterate through loaded models and check \texttt{is\_trained} status.
+    \item Return \texttt{HealthResponse} with system status and model list.
+    \item Stop.
+\end{enumerate}
+
+\chapter{SOFTWARE AND HARDWARE REQUIREMENT}
+\section{Software Requirements} 
+        \begin{itemize}
+            \item \textbf{Operating System}: Windows 10/11, macOS, or Linux (Ubuntu 20.04+).
+            \item \textbf{Backend Framework}: Python 3.12 with FastAPI for high-performance concurrent API routing, and Uvicorn as the ASGI web server.
+            \item \textbf{Machine Learning \& Data Science Libraries}: scikit-learn (for Random Forest and Gradient Boosting), TensorFlow/Keras (for LSTM architecture), Pandas (for data manipulation and operations), NumPy (for numerical computations).
+            \item \textbf{Natural Language Processing}: VaderSentiment algorithm for analyzing comments.
+            \item \textbf{Database Technology}: SQLite configured with `aiosqlite` for asynchronous, non-blocking disk I/O.
+            \item \textbf{Frontend Stack}: HTML5 for structure, CSS3 (leveraging Glassmorphism design aesthetics) for styling, Vanilla JS for client-side API interaction, and Chart.js for data visualization.
+            \item \textbf{External APIs}: YouTube Data API v3.
+        \end{itemize}
+         
+\section{Hardware Requirements}
+\begin{itemize}
+    \item \textbf{Processor}: Intel Core i5 / AMD Ryzen 5 or higher (Multiple cores beneficial for training models).
+    \item \textbf{System Memory (RAM)}: Minimum 8GB RAM (16GB recommended for handling extensive datasets during model training).
+    \item \textbf{Storage}: Minimum 5GB of free SSD space for seamless database operations and writing model checkpoints (joblib files).
+    \item \textbf{Network}: Stable broadband internet connection required for querying the YouTube Data API.
+\end{itemize}
+
+\chapter{IMPLEMENTATION}
+An important aspect of a system analyst's job is to make sure that the new design is implemented to establish standards. A proper implementation is essential to provide a reliable system to meet the requirements of a new system, improving efficiency and reducing the labor involved in evaluating metrics manually.
+
+\section{Coding Environment Used}
+\par Visual Studio Code (VS Code) is used as the primary Integrated Development Environment (IDE). It is a highly customizable source-code editor developed by Microsoft for Windows, Linux, and macOS. It includes support for debugging, embedded Git control, syntax highlighting, intelligent code completion, snippets, and code refactoring. Built-in support for Python (via the Python extension) and JavaScript allows for an end-to-end development loop covering backend, ML training, and frontend all within a single window. The Python virtual environment is managed using \texttt{venv} and dependencies are tracked via \texttt{requirements.txt}.
+
+\section{Database Implementation}
+\par The database layer uses SQLite with \texttt{aiosqlite} for non-blocking async operations. The schema consists of five tables that store all the data required for the prediction pipeline. \newline \newline
+
+
+
+\begin{lstlisting}[language=SQL, caption={Database Schema (from database.py)}]
+CREATE TABLE IF NOT EXISTS videos (
+    video_id TEXT PRIMARY KEY,
+    title TEXT NOT NULL,
+    channel_id TEXT,
+    published_at TEXT,
+    duration_seconds INTEGER,
+    is_active INTEGER DEFAULT 1
+);
+
+CREATE TABLE IF NOT EXISTS engagement_snapshots (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    video_id TEXT NOT NULL,
+    view_count INTEGER NOT NULL,
+    like_count INTEGER NOT NULL,
+    comment_count INTEGER NOT NULL,
+    timestamp TEXT NOT NULL,
+    hours_since_publish REAL,
+    FOREIGN KEY (video_id) REFERENCES videos(video_id)
+);
+
+CREATE TABLE IF NOT EXISTS comments (
+    comment_id TEXT PRIMARY KEY,
+    video_id TEXT NOT NULL,
+    text TEXT NOT NULL,
+    like_count INTEGER DEFAULT 0,
+    sentiment_score REAL
+);
+\end{lstlisting}
+
+\section{Backend API Implementation}
+\par FastAPI is used to create robust, asynchronous endpoints. The application lifecycle is managed via the \texttt{@asynccontextmanager lifespan} pattern, which initializes the database, YouTube client, and loads trained ML models at startup.
+
+\begin{itemize}
+    \item \textbf{POST /predict}: Accepts a \texttt{PredictionRequest} (video URL + optional model name), orchestrates data fetching, feature extraction, and ML inference.
+    \item \textbf{GET /health}: Returns system status and dynamically lists loaded ML models so the frontend can populate the model selector dropdown.
+    \item \textbf{POST /train}: Triggers model retraining with optional synthetic data generation.
+    \item \textbf{GET /history/\{video\_id\}}: Returns stored engagement history and past predictions for a tracked video.
+\end{itemize}
+Pydantic schemas (\texttt{PredictionRequest}, \texttt{PredictionResponse}, \texttt{HealthResponse}) validate all incoming and outgoing data.
+
+\begin{lstlisting}[language=Python, caption={Predict Endpoint (from api/main.py)}]
+@app.post("/predict", response_model=PredictionResponse)
+async def predict_virality(request: PredictionRequest):
+    video_id = extract_video_id(request.get_video_identifier())
+    video_data = youtube_client.get_full_video_data(video_id)
+    # Zero History Fix: inject start node if no history
+    historical = await db_manager.get_engagement_history(video_id)
+    if not historical and hours_since_publish > 0:
+        snapshots = [
+            {'view_count': 0, 'like_count': 0,
+             'comment_count': 0, 'hours_since_publish': 0},
+            current_snapshot
+        ]
+    # Extract 17 features and predict
+    features = feature_extractor.extract_features(snapshots, comments)
+    prediction, prob, confidence, model_used = \
+        training_pipeline.predict(features_array, model_name=request.model)
+    return PredictionResponse(...)
+\end{lstlisting}
+
+\section{Feature Extraction Implementation}
+\par The \texttt{FeatureExtractor} class in \texttt{features/extractor.py} is the core computational engine. It converts raw time-series engagement data into 17 predictive features using NumPy and SciPy.
+
+\begin{figure}[!htbp]
+\begin{lstlisting}[language=Python, caption={Growth Rate and Acceleration (from features/extractor.py)}]
+# Calculate temporal differences
+delta_hours = np.diff(hours)
+delta_views = np.diff(views)
+
+# Growth Rates (first derivative)
+view_growth_rates = delta_views / delta_hours
+
+# Accelerations (second derivative)
+if len(view_growth_rates) > 1:
+    view_acceleration = np.diff(view_growth_rates) / delta_hours[1:]
+
+# Engagement Ratio (scale-independent quality metric)
+engagement_ratio = (total_likes + total_comments) / max(total_views, 1)
+
+# Peak Detection with Gaussian smoothing
+smoothed_rates = gaussian_filter1d(view_growth_rates, sigma=1)
+peak_velocity = float(np.max(smoothed_rates))
+
+# Linear Regression for growth curve analysis
+slope, intercept, r_value, _, _ = stats.linregress(hours, views)
+growth_curve_r2 = float(r_value ** 2)
+\end{lstlisting}
+\end{figure}
+
+\section{Sentiment Analysis Implementation}
+\par The \texttt{SentimentAnalyzer} class in \texttt{features/sentiment.py} uses VADER to analyze comments. It processes each comment's text, cleans it, and returns a compound score. The aggregated metrics are computed with optional weighting by comment likes.
+
+\begin{figure}[!htbp]
+\begin{lstlisting}[language=Python, caption={Sentiment Aggregation (from features/sentiment.py)}]
+class SentimentAnalyzer:
+    def __init__(self):
+        self.analyzer = SentimentIntensityAnalyzer()
+    
+    def get_aggregated_sentiment(self, comments, weighted=True):
+        scores = [self.analyze_text(c['text'])['compound'] 
+                  for c in comments]
+        likes = [c.get('like_count', 0) + 1 for c in comments]
+        
+        mean_sentiment = float(np.mean(scores))
+        weighted_sentiment = float(np.average(scores, weights=likes))
+        positive_ratio = sum(1 for s in scores if s > 0.05) / len(scores)
+        sentiment_variance = float(np.var(scores))
+        
+        return {
+            'mean_sentiment': mean_sentiment,
+            'positive_ratio': positive_ratio,
+            'sentiment_variance': sentiment_variance
+        }
+\end{lstlisting}
+\end{figure}
+
+\section{Machine Learning Implementation}
+\par The ML training pipeline in \texttt{ml/train.py} handles historical data loading, preprocessing, standardizing features using \texttt{StandardScaler}, and addressing class imbalances with techniques like SMOTE. Hyperparameter tuning is conducted using cross-validation Grid Search to produce robust \texttt{RandomForestClassifier} and \texttt{GradientBoostingClassifier} models. The trained models are serialized to \texttt{.joblib} files in the \texttt{models/} directory.
+\par When no real data exists, a \texttt{SyntheticDataGenerator} creates realistic engagement patterns---exponential growth for viral videos and linear/logarithmic growth for non-viral ones---to bootstrap model training.
+
+\section{Solving the ``Zero History'' Problem}
+\par One major implementation hurdle was calculating the growth rate of a newly queried video, as computing a rate requires at least two data points ($\frac{v_2 - v_1}{t_2 - t_1}$). The solution:
+\begin{enumerate}
+    \item Extract the \texttt{published\_at} date from the YouTube API response.
+    \item Calculate the time delta: $hours\_since\_publish = now - published\_date$.
+    \item Synthetically insert a Start Node snapshot: \{views: 0, likes: 0, comments: 0, hours: 0\}.
+    \item The Feature Extractor now sees two points (Start $\rightarrow$ Current), enabling meaningful growth rate and acceleration calculations from the very first query.
+\end{enumerate}
+
+\section{Dashboard Implementation}
+\par The frontend interface is a Single Page Application (SPA) built with HTML5, CSS3 (Glassmorphism design), and Vanilla JavaScript. It communicates directly with the FastAPI backend using the Fetch API.
+\par Key elements include:
+\begin{itemize}
+    \item \textbf{Animated Viral Meter}: An SVG-based circular gauge that uses CSS transitions to animate the probability score from 0\% to the predicted value.
+    \item \textbf{Model Selector Dropdown}: On page load, a \texttt{GET /health} call fetches the list of available trained models and populates the \texttt{<select>} dropdown dynamically.
+    \item \textbf{Chart.js Integration}: Three interactive charts render the engagement history (views, likes, comments over time) and feature importances as horizontal bar charts, providing visual explainability.
+\end{itemize}
+
+\chapter{RESULT \& ANALYSIS}
+
+\section{Screenshots}
+\par This section contains screenshots depicting the application interface and the results of predictive models.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=15cm,keepaspectratio]{screenshot_dashboard.png} % Placeholder
+    \caption{Web Dashboard - Viral Meter and Prediction Results}
+\end{figure}
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=15cm,keepaspectratio]{screenshot_charts.png} % Placeholder
+    \caption{Engagement History and Feature Importance Charts}
+\end{figure}
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=15cm,keepaspectratio]{screenshot_api.png} % Placeholder
+    \caption{FastAPI Interactive Swagger UI Docs}
+\end{figure}
+
+
+\section{Analysis}
+\par The system successfully predicts YouTube virality by analyzing engagement dynamics rather than relying on static snapshot counts. The introduction of the ``Zero History'' fix enables accurate predictions from the very first query by synthetically injecting a start node based on the \texttt{published\_at} date retrieved from the YouTube API.
+\par Real-time model switching allows users to compare the conservatism of Random Forest against the aggressiveness of Gradient Boosting. The table below summarizes the 17 features extracted by the Feature Extractor module and their significance in detecting viral momentum.
+
+\begin{table}[!htbp]
+\centering
+\setlength{	abcolsep}{6pt}
+\caption{Extracted Features and Their Viral Significance}
+\begin{tabular}{|p{4cm}|p{8.5cm}|}
+\hline
+\textbf{Feature} & \textbf{Description} \\
+\hline
+view\_growth\_rate & Average views per hour; viral videos show much higher rates \\
+\hline
+like\_velocity & Average likes per hour; indicates audience appreciation \\
+\hline
+comment\_velocity & Average comments per hour; indicates discussion depth \\
+\hline
+engagement\_ratio & (likes + comments) / views; scale-independent quality \\
+\hline
+view\_acceleration & Rate of change in growth rate (second derivative) \\
+\hline
+like\_acceleration & Rate of change in like velocity \\
+\hline
+engagement\_acceleration & Change in engagement ratio over time \\
+\hline
+early\_view\_growth & Growth rate in first 24 hours \\
+\hline
+peak\_velocity & Maximum smoothed growth rate observed \\
+\hline
+peak\_velocity\_timing & When the peak growth occurred (hours) \\
+\hline
+growth\_consistency & Std deviation of growth rate (spikes vs. steady) \\
+\hline
+growth\_curve\_slope & Linear regression slope of views vs. time \\
+\hline
+growth\_curve\_r2 & Linear model fit ($R^2$); lower = non-linear growth \\
+\hline
+mean\_sentiment & Average VADER compound score of comments \\
+\hline
+sentiment\_positivity\_ratio & Proportion of positive comments ($> 0.05$) \\
+\hline
+hours\_observed & Total observation time window \\
+\hline
+num\_snapshots & Number of data points collected \\
+\hline
+\end{tabular}
+\end{table}
+
+\par The responsive Glassmorphism dashboard provides clear and intuitive insights into complex ML predictions. The animated Viral Meter gauge, engagement history charts, and feature importance bar charts collectively provide end-to-end explainability for each prediction.
+
+\section{Test Cases}
+Rigorous testing was carried out to ensure the reliability and accuracy of the web application and its predictive engine.
+
+\subsection{Backend API Test Cases}
+\begin{table}[!htbp]
+\centering
+\setlength{	abcolsep}{6pt} % Reduce column padding so it fits textwidth and centers
+\caption{API Endpoint Test Cases}
+\begin{tabular}{|p{0.8cm}|p{3cm}|p{3.5cm}|p{3.5cm}|p{1cm}|}
+\hline
+\textbf{ID} & \textbf{Test Case} & \textbf{Input} & \textbf{Expected Output} & \textbf{Status} \\
+\hline
+TC01 & Health endpoint returns status & GET /health & 200 OK, models list & Pass \\
+\hline
+TC02 & Predict with valid URL & POST /predict, valid URL & 200 OK, viral\_probability & Pass \\
+\hline
+TC03 & Predict with invalid URL & POST /predict, bad URL & 400 Bad Request & Pass \\
+\hline
+TC04 & Predict private video & POST /predict, private video & 404 Not Found & Pass \\
+\hline
+TC05 & Train with synthetic data & POST /train & 200 OK, models trained & Pass \\
+\hline
+TC06 & History for unknown video & GET /history/unknown & 404 Not Found & Pass \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Machine Learning \& Feature Extractor Test Cases}
+\begin{table}[!htbp]
+\centering
+\setlength{	abcolsep}{6pt}
+\caption{ML and Feature Extraction Test Cases}
+\begin{tabular}{|p{0.8cm}|p{3cm}|p{3.5cm}|p{3.5cm}|p{1cm}|}
+\hline
+\textbf{ID} & \textbf{Test Case} & \textbf{Input} & \textbf{Expected Output} & \textbf{Status} \\
+\hline
+TC07 & Feature extraction with 2 snapshots & Two engagement snapshots & 17 features computed & Pass \\
+\hline
+TC08 & Feature extraction < 2 snapshots & Single snapshot & Empty features (all zeros) & Pass \\
+\hline
+TC09 & Zero History fix & New video (no history) & Start node injected, growth rate > 0 & Pass \\
+\hline
+TC10 & Sentiment on empty comments & Empty list & mean\_sentiment = 0 & Pass \\
+\hline
+TC11 & Model prediction output & Feature vector (17 values) & probability [0,1], classification & Pass \\
+\hline
+TC12 & SMOTE class balancing & Imbalanced dataset & Both classes above 40\% ratio & Pass \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Frontend UI Test Cases}
+\begin{table}[!htbp]
+\centering
+\setlength{	abcolsep}{6pt}
+\caption{Frontend UI Interaction Test Cases}
+\begin{tabular}{|p{0.8cm}|p{3cm}|p{3.5cm}|p{3.5cm}|p{1cm}|}
+\hline
+\textbf{ID} & \textbf{Test Case} & \textbf{Input} & \textbf{Expected Output} & \textbf{Status} \\
+\hline
+TC13 & Dashboard loads & Open browser to localhost & Dashboard renders, models loaded & Pass \\
+\hline
+TC14 & Viral Meter animation & Submit valid URL & Gauge animates to probability & Pass \\
+\hline
+TC15 & Chart rendering & Successful prediction & Engagement charts render & Pass \\
+\hline
+TC16 & Error message display & Submit invalid URL & Error toast appears & Pass \\
+\hline
+TC17 & Model switcher & Select different model & New prediction with selected model & Pass \\
+\hline
+TC18 & Responsive layout & Resize to mobile width & Layout adapts, no overflow & Pass \\
+\hline
+\end{tabular}
+\end{table}
+
+\chapter{CONCLUSION \& FUTURE SCOPE}
+
+\section{Conclusion}
+\par The YouTube Virality Predictor establishes a comprehensive, end-to-end pipeline for analyzing digital content momentum. The system successfully automates the process of predicting virality by analyzing the rate of change and acceleration of engagement metrics---views, likes, and comments---rather than relying solely on static counts. The FastAPI backend provides a high-performance, asynchronous API layer capable of serving concurrent requests. The Feature Extraction engine computes 17 predictive features from raw time-series data, and the ``Zero History'' solution enables meaningful predictions even on the first query for a newly discovered video. The Glassmorphism-styled dashboard provides an intuitive user experience with real-time visualizations and model switching capabilities.
+\par The modular architecture separates concerns across data collection, feature engineering, ML inference, and frontend presentation, enabling independent development and testing of each layer.
+
+\section{FutureScope}
+Future enhancements for this project include:
+ \begin{itemize}
+    \item \textbf{Cloud Deployment}: Deploying the application to cloud platforms (AWS/GCP) with Docker containers for horizontal scalability and high availability.
+    \item \textbf{Database Upgrade}: Migrating from SQLite to PostgreSQL to handle larger datasets and support concurrent write operations in multi-user environments.
+    \item \textbf{LSTM Integration}: Incorporating Long Short-Term Memory (LSTM) neural networks for advanced sequence-based prediction, leveraging extended tracking periods of engagement data.
+    \item \textbf{Online Learning}: Integration of continuous online learning to update models as new trends and viral patterns emerge, ensuring the system adapts to evolving content dynamics.
+    \item \textbf{Multi-Platform Support}: Extending the system to support virality prediction for other platforms such as Instagram Reels, TikTok, and X (Twitter).
+    \item \textbf{Thumbnail and Title Analysis}: Incorporating image analysis (CNNs) for video thumbnails and NLP for titles to capture additional virality signals.
+   \end{itemize}
+
+\renewcommand{\bibname}{\uppercase{REFERENCES}}
+\begin{thebibliography}{999}
+\addcontentsline{toc}{chapter}{\hspace{0.19in} REFERENCES}
+
+\bibitem{sklearn}{Pedregosa et al., Scikit-learn: Machine Learning in Python, Journal of Machine Learning Research, vol. 12, pp. 2825-2830, 2011.}
+\bibitem{vader}{Hutto, C.J. \& Gilbert, E.E. (2014). VADER: A Parsimonious Rule-based Model for Sentiment Analysis of Social Media Text. Proceedings of the AAAI Conference on Weblogs and Social Media.}
+\bibitem{fastapi}{Sebasti\'{a}n Ram\'{i}rez, FastAPI documentation, https://fastapi.tiangolo.com/}
+\bibitem{youtubeapi}{Google Developers, YouTube Data API v3 Reference, https://developers.google.com/youtube/v3}
+\bibitem{aiosqlite}{Amite, aiosqlite: asyncio bridge to the standard sqlite3 module, https://github.com/omnilib/aiosqlite}
+
+\end{thebibliography}
+\end{document}

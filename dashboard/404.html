@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Redirecting…</title>
+    <script>
+        // Redirect all 404s back to index for SPA-style routing
+        window.location.replace(
+            window.location.origin +
+            window.location.pathname.split('/').slice(0, -1).join('/') +
+            '/'
+        );
+    </script>
+</head>
+<body></body>
+</html>

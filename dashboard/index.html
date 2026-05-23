@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virality Engine</title>
+    <meta name="description" content="ML-powered YouTube virality prediction engine.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="styles.css?v=13">
+</head>
+<body>
+    <!-- Aurora Background -->
+    <div class="aurora">
+        <div class="aurora__layer aurora__layer--1"></div>
+        <div class="aurora__layer aurora__layer--2"></div>
+        <div class="aurora__layer aurora__layer--3"></div>
+        <div class="aurora__layer aurora__layer--4"></div>
+    </div>
+
+    <div id="toastRail" class="toast-rail"></div>
+
+    <!-- Nav -->
+    <nav class="nav">
+        <div class="nav__left">
+            <div class="nav__logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="6" fill="url(#lg1)"/><path d="M9.5 17V7l7.5 5-7.5 5z" fill="#fff"/><defs><linearGradient id="lg1" x1="0" y1="0" x2="24" y2="24"><stop stop-color="#FF3366"/><stop offset="1" stop-color="#FF6B35"/></linearGradient></defs></svg></div>
+            <span class="nav__brand">Virality Engine</span>
+            <span class="nav__sep">/</span>
+            <span class="nav__page">Analysis</span>
+        </div>
+        <div class="nav__right">
+            <div class="nav__pill" id="statusPill"><span class="nav__dot" id="sysDot"></span><span id="sysLabel">Connecting</span></div>
+            <a href="https://github.com/Neeth-N/Youtube-Virality-Predictor" target="_blank" class="nav__link">GitHub ↗</a>
+        </div>
+    </nav>
+
+    <!-- Stage -->
+    <main class="stage">
+        <!-- ← Hero → -->
+        <section class="hero" id="heroSection">
+            <span class="hero__badge" id="modelCountBadge">0 models loaded</span>
+            <h1 class="hero__heading">
+                Will your video<br>
+                <span class="hero__gradient">go viral?</span>
+            </h1>
+            <p class="hero__desc">Paste a YouTube link. Our ML engines extract <strong>17+ features</strong> from early engagement data and predict viral potential — instantly.</p>
+            <div class="search-wrap" id="searchWrap">
+                <form id="form" class="search" autocomplete="off">
+                    <svg class="search__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+                    <input id="inp" class="search__input" type="text" placeholder="youtube.com/watch?v=… or video ID" required>
+                    <select id="modelSel" class="search__select"><option value="">Auto</option></select>
+                    <button type="submit" id="runBtn" class="search__btn">
+                        <span class="search__btn-text">Analyze</span>
+                        <svg class="search__btn-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                        <span class="search__spinner"></span>
+                    </button>
+                </form>
+            </div>
+            <div class="pills">
+                <span class="pills__label">Try →</span>
+                <button class="pill" data-id="dQw4w9WgXcQ">Rickroll</button>
+                <button class="pill" data-id="jNQXAC9IVRw">First Video Ever</button>
+                <button class="pill" data-id="9bZkp7q19f0">Gangnam Style</button>
+            </div>
+        </section>
+
+        <!-- ← Loading → -->
+        <section id="loadSec" class="load-sec" style="display:none">
+            <div class="load-bar"><div class="load-bar__fill"></div></div>
+            <p class="load-text">Extracting features & running prediction…</p>
+        </section>
+
+        <!-- ← Results → -->
+        <section id="resSec" class="res" style="display:none">
+
+            <!-- Score Reveal -->
+            <div class="sc anim-in" style="--d:0">
+                <div class="sc__verdict" id="scLabel">ANALYZING</div>
+                <div class="sc__row">
+                    <div class="sc__ring">
+                        <svg class="sc__svg" viewBox="0 0 200 200">
+                            <circle class="sc__track" cx="100" cy="100" r="90"/>
+                            <circle class="sc__glow" id="scGlow" cx="100" cy="100" r="90"/>
+                            <circle class="sc__fill" id="scFill" cx="100" cy="100" r="90"/>
+                        </svg>
+                        <div class="sc__inner">
+                            <span class="sc__num" id="scNum">0</span><span class="sc__pct">%</span>
+                        </div>
+                    </div>
+                    <div class="sc__details">
+                        <div class="sc__meta">
+                            <span class="sc__tag"><em>Confidence</em> <strong id="scConf">—</strong></span>
+                            <span class="sc__tag"><em>Engine</em> <strong id="scEngine">—</strong></span>
+                            <span class="sc__tag"><em>Latency</em> <strong id="scLat">—</strong></span>
+                            <span class="sc__tag"><em>Sentiment</em> <strong id="scSent">—</strong></span>
+                        </div>
+                        <button class="sc__copy" id="copyBtn" title="Copy result">Copy Result</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Video Info -->
+            <div class="vi anim-in" style="--d:1">
+                <img id="vi_thumb" class="vi__thumb" src="" alt="">
+                <div class="vi__body">
+                    <h2 class="vi__title" id="vi_title">—</h2>
+                    <p class="vi__ch" id="vi_ch">—</p>
+                    <p class="vi__date" id="vi_date">—</p>
+                </div>
+                <div class="vi__stats">
+                    <div class="vs"><span class="vs__n" id="vi_views">0</span><span class="vs__l">Views</span></div>
+                    <div class="vs"><span class="vs__n" id="vi_likes">0</span><span class="vs__l">Likes</span></div>
+                    <div class="vs"><span class="vs__n" id="vi_comments">0</span><span class="vs__l">Comments</span></div>
+                </div>
+            </div>
+
+            <!-- Charts -->
+            <div class="charts-row">
+                <div class="ch anim-in" style="--d:2">
+                    <h3 class="ch__title">Engagement Timeline</h3>
+                    <div class="ch__canvas-wrap"><canvas id="chartEng"></canvas></div>
+                </div>
+                <div class="ch anim-in" style="--d:3">
+                    <h3 class="ch__title">Feature Importance</h3>
+                    <div class="ch__canvas-wrap"><canvas id="chartFeat"></canvas></div>
+                </div>
+            </div>
+
+            <!-- Features -->
+            <div class="feat-sec anim-in" style="--d:4">
+                <div class="feat-sec__head">
+                    <h3 class="feat-sec__title">Feature Vector</h3>
+                    <span class="feat-sec__count" id="fCount">0 extracted</span>
+                </div>
+                <div class="feat-grid" id="fGrid"></div>
+            </div>
+
+            <!-- History -->
+            <div class="hist-sec anim-in" style="--d:5">
+                <h3 class="hist-sec__title">Session History</h3>
+                <div class="hist-list" id="hList">
+                    <p class="hist-empty">Your predictions will appear here.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js?v=13"></script>
+</body>
+</html>
